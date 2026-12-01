@@ -3808,12 +3808,25 @@ h3.section-done {
     cursor: auto;
 }
 
-.switch-pwd {
+.switch-pwd,
+.copy-pwd {
     color: var(--classroom-text-1);
-    font-size: 1.5em;
 }
 
-.switch-pwd:hover {
+/* Beats `.class-stats-panel .user-cell-container i` (1.5em) */
+.user-cell-container .pwd-display-stud .switch-pwd,
+.user-cell-container .pwd-display-stud .copy-pwd {
+    font-size: 1em;
+}
+
+.switch-pwd svg,
+.copy-pwd svg {
+    height: 1em;
+    vertical-align: -.125em;
+}
+
+.switch-pwd:hover,
+.copy-pwd:hover {
     color: var(--bg-3);
 }
 
@@ -3821,6 +3834,21 @@ h3.section-done {
     padding: .25rem 1.5rem;
     clear: both;
     font-weight: 400;
+}
+
+.dropdown-menu .pwd-display-stud {
+    padding: .25rem 1rem .5rem;
+}
+
+.pwd-display-stud .masked {
+    filter: none;
+    letter-spacing: .15em;
+    border-bottom: 2px solid currentColor;
+}
+
+.dropdown-menu .pwd-display-stud + .dropdown-divider {
+    border-top-color: var(--classroom-text-1);
+    opacity: .5;
 }
 
 /* Teacher account panel */

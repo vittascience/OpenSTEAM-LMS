@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0c19cdfbeb2d7d2301063dbdffc77b09",
+    "content-hash": "d20049cf15b5052231deada2a7742ac1",
     "packages": [
         {
             "name": "aiken/i18next",
@@ -6473,16 +6473,16 @@
         },
         {
             "name": "vittascience/vtclassroom",
-            "version": "1.4.14",
+            "version": "1.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vittascience/vclassroom.git",
-                "reference": "e2c7b4d0c347b667ab90ebb00ad175c66717f6b5"
+                "reference": "949cc910df91b48e661327e44a8c7db900d1bcc2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vittascience/vclassroom/zipball/e2c7b4d0c347b667ab90ebb00ad175c66717f6b5",
-                "reference": "e2c7b4d0c347b667ab90ebb00ad175c66717f6b5",
+                "url": "https://api.github.com/repos/vittascience/vclassroom/zipball/949cc910df91b48e661327e44a8c7db900d1bcc2",
+                "reference": "949cc910df91b48e661327e44a8c7db900d1bcc2",
                 "shasum": ""
             },
             "require": {
@@ -6507,9 +6507,9 @@
             "description": "LMS management system",
             "support": {
                 "issues": "https://github.com/vittascience/vclassroom/issues",
-                "source": "https://github.com/vittascience/vclassroom/tree/1.4.14"
+                "source": "https://github.com/vittascience/vclassroom/tree/1.4.15"
             },
-            "time": "2026-11-04T12:10:42+00:00"
+            "time": "2026-12-01T14:15:32+00:00"
         },
         {
             "name": "vittascience/vtinterfaces",
