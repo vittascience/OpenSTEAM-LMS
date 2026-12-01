@@ -813,50 +813,18 @@ const classroomModals = {
     <button class="btn c-btn-secondary" onclick="updateUserModalGroupAdmin()" data-i18n="manager.buttons.user.update">Update user</button>`,
         footer: ``
     },
-    'groupadmin-disable-user': {
+    'groupadmin-remove-user': {
         selector: '',
         header: {
             icon: '',
-            title: 'manager.users.delete'
+            title: 'manager.users.removeFromGroup'
         },
-        content: `  <div id="groupadmin-disable-user-modal">
+        content: `  <div id="groupadmin-remove-user-modal">
                         <div class="col-12">
-                            <div class="alert" id="alertDisableUserGA" role="alert" style="display:none;"></div>
-                            <h3 class="font-weight-bold c-text-red m-auto text-center" data-i18n="manager.users.disableConfirmationTitle">Confirmer la désactivation</h3>
-                            <p class="text-center" data-i18n="[html]manager.users.disableIntention">Vous vous apprêtez à désactiver l'utilisateur : <span id="mde_firstnameSA"></span></p>
-                            <div class="text-center c-secondary-form">
-                                <p class="text-center" data-i18n="manager.users.deleteConfirmation">Veuillez écrire "supprimer" dans le champ ci dessous pour valider l'action.</p>
-                                <label for="validation_disableGroupAdmin" class="sr-only">Confirmation de désactivation</label>
-                                <input type="text" name="validation_disableGroupAdmin" id="validation_disableGroupAdmin" data-i18n="[placeholder]manager.input.placeholder.ok" placeholder="supprimer">
-                            </div>
+                            <p class="text-center"><span data-i18n="manager.users.removeFromGroupIntention">Vous vous apprêtez à retirer ce membre du groupe. Son compte et ses classes sont conservés.</span> <strong id="md_firstnameGA"></strong></p>
                             <div class="text-center">
-                                <button class="btn c-btn-secondary mx-auto mt-3 btn-lg" onclick="persistDisableGroupAdmin()" data-i18n="manager.buttons.disable">Valider</button>
-                                <button class="btn c-btn-primary mx-auto mt-3 btn-lg" onclick="cancelDisableGroupAdmin()" data-i18n="manager.buttons.cancel">Annuler</button>
-                            </div>
-                        </div>
-                    </div>`,
-        footer: ``
-    },
-    'groupadmin-delete-user': {
-        selector: '',
-        header: {
-            icon: '',
-            title: 'manager.users.delete'
-        },
-        content: `  <div id="groupadmin-delete-user-modal">
-                        <div class="col-12">
-                            <div class="alert" id="alertDisableUserGA" role="alert" style="display:none;"></div>
-                            <h3 class="font-weight-bold c-text-red m-auto text-center" data-i18n="manager.users.deleteConfirmationTitle"></h3>
-                            <p data-i18n="[html]manager.users.disable.intention" class="text-center"></p>
-                            <div class="text-center c-secondary-form">
-
-                                <p data-i18n="manager.users.disable.message" class="text-center"></p>
-                                <label for="validation_deleteGroupAdmin" class="sr-only">Confirmation de suppression</label>
-                                <input type="text" name="validation_deleteGroupAdmin" id="validation_deleteGroupAdmin" data-i18n="[placeholder]manager.input.placeholder.ok" placeholder="supprimer">
-                            </div>
-                            <div class="text-center">
-                                <button class="btn c-btn-secondary mx-auto mt-3 btn-lg" onclick="persistDeleteGroupAdmin()" data-i18n="manager.buttons.delete">Supprimer</button>
-                                <button class="btn c-btn-c-btn-primary mx-auto mt-3 btn-lg" onclick="cancelDeleteGroupAdmin()" data-i18n="manager.buttons.cancel">Annuler</button>
+                                <button class="btn c-btn-red mx-auto mt-3 btn-lg" onclick="persistRemoveUserFromGroupGA()" data-i18n="manager.users.removeFromGroup">Retirer du groupe</button>
+                                <button class="btn c-btn-primary mx-auto mt-3 btn-lg" onclick="pseudoModal.closeAllModal()" data-i18n="manager.buttons.cancel">Annuler</button>
                             </div>
                         </div>
                     </div>`,
