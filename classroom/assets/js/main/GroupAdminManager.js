@@ -268,9 +268,7 @@ class GroupAdminManager {
         </a>
       </td>
       <td>
-        <button class="btn c-btn-red btn-sm" data-i18n="manager.buttons.disable" onclick="disableUserGroupAdmin(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}">
-          ${i18next.t('manager.buttons.delete')} <i class="fas fa-user-minus"></i>
-        </button>
+        <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span> <i class="fas fa-user-minus" aria-hidden="true"></i></button>
       </td>
     </tr>`;
     }
@@ -302,9 +300,7 @@ class GroupAdminManager {
                         <button class="btn c-btn-primary btn-sm" data-i18n="manager.buttons.activate" onclick="activateUserGroupAdmin(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}">
                         ${i18next.t('manager.buttons.activate')} <i class="fas fa-user-minus"></i>
                         </button>
-                        <button class="btn c-btn-red btn-sm" data-i18n="manager.buttons.delete" onclick="deleteUserGroupAdmin(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}">
-                        ${i18next.t('manager.buttons.delete')} <i class="fas fa-user-minus"></i>
-                        </button>
+                        <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span> <i class="fas fa-user-minus" aria-hidden="true"></i></button>
                     </td>
                 </tr>`;
     }
@@ -439,7 +435,7 @@ class GroupAdminManager {
                                 </a>
                             </td>
                             <td>
-                                <button class="btn c-btn-red btn-sm" data-i18n="manager.buttons.disable" onclick="disableUserGroupAdmin(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}">${i18next.t('manager.buttons.delete')} <i class="fas fa-user-minus"></i></button>
+                                <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span> <i class="fas fa-user-minus" aria-hidden="true"></i></button>
                             </td>
                         </tr>`;
                     } else {
@@ -460,7 +456,7 @@ class GroupAdminManager {
                             </td>
                             <td>
                                 <button class="btn c-btn-primary btn-sm" data-i18n="manager.buttons.activate" onclick="activateUserGroupAdmin(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}">${i18next.t('manager.buttons.activate')} <i class="fas fa-user-minus"></i></button>
-                                <button class="btn c-btn-red btn-sm" data-i18n="manager.buttons.delete" onclick="deleteUserGroupAdmin(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}">${i18next.t('manager.buttons.delete')} <i class="fas fa-user-minus"></i></button>
+                                <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span> <i class="fas fa-user-minus" aria-hidden="true"></i></button>
                             </td>
                         </tr>`;
                     }
@@ -595,11 +591,11 @@ class GroupAdminManager {
         })
     }
 
-    disableUser($user_id) {
+    removeUserFromGroup($user_id) {
         return new Promise(function (resolve, reject) {
             $.ajax({
                 type: "POST",
-                url: "/routing/Routing.php?controller=groupadmin&action=disable_user",
+                url: "/routing/Routing.php?controller=groupadmin&action=remove_user_from_group",
                 data: {
                     user_id: $user_id
                 },
@@ -632,24 +628,6 @@ class GroupAdminManager {
         })
     }
 
-
-    deleteUser($user_id) {
-        return new Promise(function (resolve, reject) {
-            $.ajax({
-                type: "POST",
-                url: "/routing/Routing.php?controller=groupadmin&action=delete_user",
-                data: {
-                    user_id: $user_id
-                },
-                success: function (response) {
-                    resolve(JSON.parse(response))
-                },
-                error: function () {
-                    reject();
-                }
-            });
-        })
-    }
 
     /**
      * Send a password request to the user

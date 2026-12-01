@@ -2518,11 +2518,26 @@ function deleteUser(id, name) {
  * @param {*} id 
  * @param {*} name 
  */
-function deleteUserGroupAdmin(id, name) {
+function removeUserFromGroupGA(id, name) {
     mainGroupAdmin.getGroupAdminManager()._actualUser = id;
-    $('#validation_deleteGroupAdmin').val("");
-    pseudoModal.openModal('groupadmin-delete-user');
-    $('#md_firstnameGA').text(name);
+    pseudoModal.openModal('groupadmin-remove-user');
+    document.getElementById('md_firstnameGA').textContent = name;
+}
+
+function persistRemoveUserFromGroupGA() {
+    const manager = mainGroupAdmin.getGroupAdminManager();
+    manager.removeUserFromGroup(manager._actualUser).then((response) => {
+        if (response.message == "success") {
+            displayNotification('#notif-div', "manager.users.userRemovedFromGroup", "success");
+            manager._actualUser = 0;
+            pseudoModal.closeAllModal();
+            tempoAndShowUsersTableGroupAdmin();
+        } else if (response.message == "not_allowed") {
+            displayNotification('#notif-div', "manager.account.notAllowedRemoveUser", "error");
+        } else {
+            displayNotification('#notif-div', "manager.account.missingData", "error");
+        }
+    })
 }
 
 function activateUserGroupAdmin(id) {
@@ -2541,13 +2556,6 @@ function disableUser(id, name) {
     $('#validation_disable').val("");
     pseudoModal.openModal('manager-disable-user');
     $('#mdi_firstname').text(name);
-}
-
-function disableUserGroupAdmin(id, name) {
-    mainGroupAdmin.getGroupAdminManager()._actualUser = id;
-    $('#validation_deleteGroupAdmin').val("");
-    pseudoModal.openModal('groupadmin-disable-user');
-    $('#md_firstnameGA').text(name);
 }
 
 function activeUserGroupAdmin(id, name) {
@@ -2597,50 +2605,6 @@ function persistDelete() {
     }
 }
 
-function persistDisableGroupAdmin() {
-    let validation = $('#validation_disableGroupAdmin').val(),
-        placeholderWord = $('#validation_disableGroupAdmin').attr('placeholder');
-    const user = mainGroupAdmin.getGroupAdminManager()._actualUser;
-    if (validation == placeholderWord) {
-        mainGroupAdmin.getGroupAdminManager().disableUser(user).then((response) => {
-            if (response.message == "not_allowed") {
-                displayNotification('#notif-div', "manager.account.notAllowedDeleteUser", "error");
-            } else if (response.message == "success") {
-                displayNotification('#notif-div', "manager.users.userDeleted", "success");
-                mainGroupAdmin.getGroupAdminManager()._actualUser = 0;
-                pseudoModal.closeAllModal();
-                tempoAndShowUsersTableGroupAdmin()
-            } else {
-                displayNotification('#notif-div', "manager.account.missingData", "error");
-            }
-        })
-    } else {
-        displayNotification('#notif-div', "manager.input.writeDelete", "error");
-    }
-}
-
-function persistDeleteGroupAdmin() {
-    let validation = $('#validation_deleteGroupAdmin').val(),
-        placeholderWord = $('#validation_deleteGroupAdmin').attr('placeholder');
-    const user = mainGroupAdmin.getGroupAdminManager()._actualUser;
-    if (validation == placeholderWord) {
-        mainGroupAdmin.getGroupAdminManager().deleteUser(user).then((response) => {
-            if (response.message == "not_allowed") {
-                displayNotification('#notif-div', "manager.account.notAllowedDeleteUser", "error");
-            } else if (response.message == "success") {
-                displayNotification('#notif-div', "manager.users.userDeleted", "success");
-                mainGroupAdmin.getGroupAdminManager()._actualUser = 0;
-                pseudoModal.closeAllModal();
-                tempoAndShowUsersTableGroupAdmin()
-            } else {
-                displayNotification('#notif-div', "manager.account.missingData", "error");
-            }
-        })
-    } else {
-        displayNotification('#notif-div', "manager.input.writeDelete", "error");
-    }
-}
-
 /**
  * Show an alert message 
  * @param {int} i : 0 = class success, 1 = class danger
@@ -2668,11 +2632,6 @@ function cancelDelete() {
 }
 
 function cancelDisable() {
-    $('#md_firstnameGA').text("");
-    pseudoModal.closeAllModal();
-}
-
-function cancelDeleteGroupAdmin() {
     $('#md_firstnameGA').text("");
     pseudoModal.closeAllModal();
 }
