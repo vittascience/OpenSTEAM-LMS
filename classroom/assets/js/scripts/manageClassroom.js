@@ -1141,20 +1141,22 @@ function displayStudentsInClassroom(students, link=false) {
                             aria-labelledby="username-${element.user.id}">
                             <div data-i18n="classroom.classes.panel.password">Votre mot de passe :</div> 
                             <span class="masked" id="masked">${element.pwd}</span>
-                            <i class="classroom-clickable fas fa-low-vision switch-pwd ms-2" 
+                            <i class="classroom-clickable fas fa-eye-slash switch-pwd ms-4" 
                                role="button"
                                tabindex="0"
                                aria-label="Afficher ou masquer le mot de passe de ${element.user.pseudo}"
                                onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }">
                             </i>
+                            <i class="classroom-clickable fas fa-copy copy-pwd ms-3"
+                               role="button"
+                               tabindex="0"
+                               title="Copier le code"
+                               data-i18n="[title]classroom.profil.copyPinStudent"
+                               aria-label="Copier le mot de passe de ${element.user.pseudo}"
+                               onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }">
+                            </i>
                         </div>
-                        <button class="classroom-clickable col-12 dropdown-item" 
-                            role="menuitem"
-                            tabindex="0"
-                            onclick="copyPinToClipboard('${element.pwd}')" 
-                            onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }"
-                            aria-label="Copier le mot de passe de ${element.user.pseudo}"
-                            data-i18n="classroom.profil.copyPinStudent">Copier le mot de passe</button> 
+                        <hr class="dropdown-divider mx-3" aria-hidden="true">
                         <button class="modal-student-password classroom-clickable col-12 dropdown-item" 
                             role="menuitem"
                             tabindex="0"
@@ -1496,6 +1498,13 @@ function appendAddStudentButton() {
 $('body').on('click', '.switch-pwd', function (event) {
     $(this).parent().find('span').toggleClass('masked');
     event.stopPropagation();
+})
+
+document.body.addEventListener('click', function (event) {
+    const copyIcon = event.target.closest('.copy-pwd');
+    if (!copyIcon) return;
+    event.stopPropagation();
+    copyPinToClipboard(copyIcon.parentElement.querySelector('span').textContent);
 })
 
 function getRandomInt(max) {
