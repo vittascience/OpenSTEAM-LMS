@@ -268,7 +268,7 @@ class GroupAdminManager {
         </a>
       </td>
       <td>
-        <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span> <i class="fas fa-user-minus" aria-hidden="true"></i></button>
+        <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span></button>
       </td>
     </tr>`;
     }
@@ -300,7 +300,7 @@ class GroupAdminManager {
                         <button class="btn c-btn-primary btn-sm" data-i18n="manager.buttons.activate" onclick="activateUserGroupAdmin(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}">
                         ${i18next.t('manager.buttons.activate')} <i class="fas fa-user-minus"></i>
                         </button>
-                        <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span> <i class="fas fa-user-minus" aria-hidden="true"></i></button>
+                        <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span></button>
                     </td>
                 </tr>`;
     }
@@ -435,7 +435,7 @@ class GroupAdminManager {
                                 </a>
                             </td>
                             <td>
-                                <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span> <i class="fas fa-user-minus" aria-hidden="true"></i></button>
+                                <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span></button>
                             </td>
                         </tr>`;
                     } else {
@@ -456,7 +456,7 @@ class GroupAdminManager {
                             </td>
                             <td>
                                 <button class="btn c-btn-primary btn-sm" data-i18n="manager.buttons.activate" onclick="activateUserGroupAdmin(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}">${i18next.t('manager.buttons.activate')} <i class="fas fa-user-minus"></i></button>
-                                <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span> <i class="fas fa-user-minus" aria-hidden="true"></i></button>
+                                <button class="btn c-btn-red btn-sm" onclick="removeUserFromGroupGA(${element.id}, this.dataset.name)" data-name="${quoteAttr(element.firstname)}"><span data-i18n="manager.users.removeFromGroup">${i18next.t('manager.users.removeFromGroup')}</span></button>
                             </td>
                         </tr>`;
                     }
