@@ -3811,7 +3811,12 @@ h3.section-done {
 .switch-pwd,
 .copy-pwd {
     color: var(--classroom-text-1);
-    font-size: 1.1em;
+}
+
+/* Beats `.class-stats-panel .user-cell-container i` (1.5em) */
+.user-cell-container .pwd-display-stud .switch-pwd,
+.user-cell-container .pwd-display-stud .copy-pwd {
+    font-size: .95em;
 }
 
 .switch-pwd:hover,
