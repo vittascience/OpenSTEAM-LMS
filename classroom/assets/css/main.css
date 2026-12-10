@@ -3816,7 +3816,13 @@ h3.section-done {
 /* Beats `.class-stats-panel .user-cell-container i` (1.5em) */
 .user-cell-container .pwd-display-stud .switch-pwd,
 .user-cell-container .pwd-display-stud .copy-pwd {
-    font-size: .95em;
+    font-size: 1em;
+}
+
+.switch-pwd svg,
+.copy-pwd svg {
+    height: 1em;
+    vertical-align: -.125em;
 }
 
 .switch-pwd:hover,
