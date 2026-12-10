@@ -6,15 +6,15 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^10.5",
-        "vittascience/vtuser": "1.4.8",
-        "vittascience/vtinterfaces": "1.5.12",
-        "vittascience/vtclassroom": "1.4.15",
-        "vittascience/vtlearn": "1.5.6",
-        "vittascience/vutils": "1.4.2",
+        "vittascience/vtuser": "dev-seb-doctrine-rework",
+        "vittascience/vtinterfaces": "dev-seb-doctrine-rework",
+        "vittascience/vtclassroom": "dev-seb-doctrine-rework",
+        "vittascience/vtlearn": "dev-seb-doctrine-rework",
+        "vittascience/vutils": "dev-seb-doctrine-rework",
         "symfony/var-dumper": "^7.4"
     },
     "require": {
-        "doctrine/orm": "^2.6.2",
+        "doctrine/orm": "^3.7",
         "symfony/yaml": "^7.4",
         "mikey179/vfsstream": "^1.6.8",
         "monolog/monolog": "^3.7",
@@ -27,13 +27,42 @@
         "jasig/phpcas": "^1.3",
         "guzzlehttp/guzzle": "^7.5",
         "symfony/cache": "^7.4",
-        "doctrine/annotations": "^2.0",
         "phpseclib/phpseclib": "^3.0.57",
         "php-opencloud/openstack": "^3.2",
         "league/oauth2-google": "^4.0",
         "codercat/jwk-to-pem": "^1.1"
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/vittascience/vuser",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/vittascience/vinterfaces",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/vittascience/vclassroom",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/vittascience/vlearn",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/vittascience/vutils",
+            "no-api": true
+        }
+    ],
     "autoload": {
+        "files": [
+            "database/entityManagerProvider.php"
+        ],
         "psr-4": {
             "Cmd\\": "cmd/",
             "DAO\\": "DAO/",

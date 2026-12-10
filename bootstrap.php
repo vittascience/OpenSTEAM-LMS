@@ -21,6 +21,8 @@ $config = ORMSetup::createAttributeMetadataConfig(
 );
 // PHP 8.4 native lazy objects: no proxy classes to generate anymore.
 $config->enableNativeLazyObjects(true);
+// LtiUser targets the Vittascience-only Lti13\Entity\LtiConsumer (LTI tool side, unused by the LMS)
+$config->getMetadataDriverImpl()->addExcludePaths([__DIR__ . "/vendor/vittascience/vtuser/src/Entity/LtiUser.php"]);
 
 // Load env variables 
 /* $dotenv = Dotenv::createImmutable(__DIR__);
