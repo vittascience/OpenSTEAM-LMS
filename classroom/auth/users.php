@@ -3,7 +3,8 @@
 use User\Entity\Regular;
 use Aiken\i18next\i18next;
 use User\Entity\User;
-use Database\DataBaseManager; 
+use User\Entity\ConnectionToken;
+use Utils\EntityManagerProvider;
 
 function formatUserData($userData, $sso)
 {
@@ -82,21 +83,10 @@ function createRegularFromSSO($legacyUser, $userData, $entityManager, $sso = nul
 function createToken($id)
 {
     try {
-        $successDeletion = DataBaseManager::getSharedInstance()->exec("DELETE FROM connection_tokens WHERE user_ref = ?", [$id]);
-        if (!$successDeletion) {
-            return false;
-        }
-
-        $token = bin2hex(random_bytes(32));
-        $res = DataBaseManager::getSharedInstance()->exec("INSERT INTO connection_tokens (token,user_ref) VALUES (?, ?)", [$token, $id]);
-        if ($res) {
-            return $token;
-        }
-    } catch (\Exception $e) {
+        return EntityManagerProvider::get()->getRepository(ConnectionToken::class)->renew((int) $id);
+    } catch (\Throwable $e) {
         return false;
     }
-
-    return false;
 }
 
 

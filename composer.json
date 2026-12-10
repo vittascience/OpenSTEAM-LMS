@@ -65,9 +65,6 @@
         ],
         "psr-4": {
             "Cmd\\": "cmd/",
-            "DAO\\": "DAO/",
-            "models\\": "models/",
-            "Database\\": "database/src/",
             "VittaLogger\\": "vitta_logger/src/",
             "Interfaces\\": "vendor/vittascience/vtinterface/src",
             "User\\": "vendor/vittascience/vtuser/src",
