@@ -619,7 +619,7 @@ $('.open-ide').click(function () {
 $('body').on('click', '.sandbox-card', function () {
     if (!$(this).find("i:hover").length && !$(this).find(".dropdown-menu:hover").length) {
         ClassroomSettings.project = $(this).attr('data-href').replace(/.+link=([0-9a-z]{13}).+/, '$1')
-        ClassroomSettings.interface = $(this).attr('data-href').replace(/.+(arduino|python|microbit|adacraft|wb55|esp32).+/, '$1')
+        ClassroomSettings.interface = $(this).attr('data-interface')
         if (UserManager.getUser().isRegular) {
             navigatePanel('classroom-dashboard-ide-panel', 'dashboard-sandbox-teacher', ClassroomSettings.project, ClassroomSettings.interface)
         } else {
@@ -706,7 +706,7 @@ $('body').on('change', '.list-students-classroom', function () {
 $('body').on('click', '.modal-teacherSandbox-duplicate', function () {
     let link = $(this).parent().parent().parent().parent().attr('data-href')
     link = link.replace(/.+link=([0-9a-f]{13}).+/, '$1')
-    ClassroomSettings.interface = $(this).parent().parent().parent().parent().attr('data-href').replace(/.+(arduino|python|microbit|adacraft|wb55|esp32).+/, '$1')
+    ClassroomSettings.interface = $(this).parent().parent().parent().parent().attr('data-interface')
     Main.getClassroomManager().duplicateProject(link).then(function (project) {
         ClassroomSettings.project = project.link
         addSandboxInList(project)
