@@ -1370,6 +1370,13 @@
       "decline": "No, gracias",
       "success": "Tu solicitud se ha enviado. Recibirás un correo cuando se haya procesado.",
       "error": "No se ha podido enviar tu solicitud."
+    },
+    "modals": {
+        "standard": {
+            "default": {
+                "exit": "Cerrar la ventana"
+            }
+        }
     }
   }
   
