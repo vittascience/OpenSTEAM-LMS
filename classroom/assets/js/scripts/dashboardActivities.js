@@ -95,12 +95,16 @@ function courseItem(course, state) {
 }
 
 function teacherSandboxItem(json) {
+    // Interface name and logo come from the sandbox plugin when it is installed
+    const ifaceInfo = typeof getSandboxInterfaceInfo === 'function' ? getSandboxInterfaceInfo(json) : null;
+    const ifaceLogo = ifaceInfo && ifaceInfo.logo ? `<img class="sandbox-card-logo" src="${ifaceInfo.logo}" alt="">` : '';
+    const ifaceName = ifaceInfo ? `<span class="sandbox-item-interface">${ifaceInfo.name}</span>` : '';
     let html = `<div class="sandbox-item sandbox-teacher" 
                      role="button" 
                      tabindex="0" 
                      aria-label="Projet ${decodeURI(json.name)}"
                      onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); window.open('/${json.interface}/?link=${json.link}&embed=1', '_blank'); }">
-                    <div class="sandbox-card sandbox-card-` + json.interface + `" data-id="${json.id}" data-href="/` + json.interface + `/?link=` + json.link + `&embed=1">
+                    <div class="sandbox-card sandbox-card-` + json.interface + `${ifaceLogo ? ' sandbox-card-with-logo' : ''}" data-id="${json.id}" data-interface="${json.interface}" data-href="/` + json.interface + `/?link=` + json.link + `&embed=1">
                         <div class="sandbox-card-top">
                         <i class="fas fa-share fa-2x" style="grid-column-start: 1; grid-column-end: 1;" data-link="${json.link}" aria-label="Partager" role="button" tabindex="0"></i>      
                             <div class="dropdown"><i class="fas fa-cog fa-2x" style="grid-column-start: 3; grid-column-end: 3;" type="button" id="dropdown-teacherSandboxItem-${json.id}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Options" role="button" tabindex="0"></i>
@@ -115,8 +119,10 @@ function teacherSandboxItem(json) {
                         </div>
                         <div class="sandbox-card-mid"></div>
                         <div class="sandbox-card-bot"></div>
+                        ${ifaceLogo}
                     </div>
                     <h5 class="sandbox-item-title">` + decodeURI(json.name) + `</h5>
+                    ${ifaceName}
                 </div> `
     return html
 }

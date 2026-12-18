@@ -78,7 +78,11 @@ DisplayPanel.prototype.classroom_dashboard_profil_panel = function () {
 
 
 DisplayPanel.prototype.classroom_dashboard_ide_panel = function (option) {
-    if (option == "python" || option == "microbit" || option == "arduino" || option == "esp32" || option == "quickpi" || option == "adacraft" || option == "wb55" || option == "TI-83") {
+    // Interfaces listed by the sandbox plugin (sandbox-interfaces.js), variants included
+    const newProjectUrl = typeof getSandboxNewProjectUrl === 'function' ? getSandboxNewProjectUrl(option) : null;
+    if (newProjectUrl) {
+        $('#classroom-dashboard-ide-panel').html('<iframe width="100%" style="height:85vh;" frameborder="0" allowfullscreen="" style="border:1px #d6d6d6 solid;" src="' + newProjectUrl + '"></iframe>')
+    } else if (option == "python" || option == "microbit" || option == "arduino" || option == "esp32" || option == "quickpi" || option == "adacraft" || option == "wb55" || option == "TI-83") {
         $('#classroom-dashboard-ide-panel').html('<iframe width="100%" style="height:85vh;" frameborder="0" allowfullscreen="" style="border:1px #d6d6d6 solid;" src="' + URLServer + '/' + option + '/?console=bottom&use=classroom&embed=1&action=new"></iframe>')
     } else if (option == "texas-instruments") {
         $('#classroom-dashboard-ide-panel').html('<iframe width="100%" style="height:85vh;" frameborder="0" allowfullscreen="" style="border:1px #d6d6d6 solid;" src="' + URLServer + '/microbit/?toolbox=texas-instruments&console=bottom&use=classroom&embed=1&action=new"></iframe>');
