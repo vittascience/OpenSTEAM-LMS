@@ -29,3 +29,14 @@ function deleteAllCookiesWithPrefix(prefix) {
         }
     });
 }
+
+const CLASSROOM_LANG_NAMES = {
+    fr: 'Français', en: 'English', es: 'Español', it: 'Italiano', de: 'Deutsch',
+    ar: 'العربية', ru: 'Русский', se: 'Svenska', et: 'Eesti'
+};
+
+// Buttons of the settings modals, one per language passed by home.php
+function classroomLangButtons() {
+    const langs = typeof classroomLangs !== 'undefined' ? classroomLangs : ['fr', 'en', 'es', 'ar'];
+    return langs.map((code) => `<button type="button" class="btn c-btn-secondary" lang="${code}" onclick="changeLang('${code}')">${CLASSROOM_LANG_NAMES[code] || code}</button>`).join('');
+}

@@ -104,23 +104,7 @@ const classroomModals = {
         },
         content: `<h4 data-i18n="classroom.modals.settingsTeacher.lang">Langue</h4>
         
-        <div id="switch-lang-list-student">
-            <button class="btn c-btn-secondary" onclick="changeLang('fr')">
-                Français
-            </button>
-            <button class="btn c-btn-secondary" onclick="changeLang('en')">
-                English
-            </button>
-            <button class="btn c-btn-secondary" onclick="changeLang('it')">
-                Italiano
-            </button>
-            <button class="btn c-btn-secondary" onclick="changeLang('es')">
-                Español
-            </button>
-            <button class="btn c-btn-secondary" onclick="changeLang('ar')">
-                العربية
-            </button>
-        </div>
+        <div id="switch-lang-list-student">${classroomLangButtons()}</div>
         <h4 data-i18n="classroom.modals.settingsTeacher.password">Mot de passe</h4>
         <p class="text-center" data-i18n="classroom.modals.settingsTeacher.passwordDescription"></p>
         <div class="d-flex justify-content-center">
@@ -141,23 +125,7 @@ const classroomModals = {
         content: `<div>
                     <h2 data-i18n="classroom.modals.settingsTeacher.lang">Langue</h2>
                 
-                    <div id="switch-lang-list">
-                        <button class="btn c-btn-secondary" onclick="changeLang('fr')">
-                            Français
-                        </button>
-                        <button class="btn c-btn-secondary" onclick="changeLang('en')">
-                            English
-                        </button>
-                        <button class="btn c-btn-secondary" onclick="changeLang('it')">
-                            Italiano
-                        </button>
-                        <button class="btn c-btn-secondary" onclick="changeLang('es')">
-                            Español
-                        </button>
-                        <button class="btn c-btn-secondary" onclick="changeLang('ar')">
-                            العربية
-                        </button>    
-                    </div>
+                    <div id="switch-lang-list">${classroomLangButtons()}</div>
                     <hr>
                     <h2 data-i18n="classroom.modals.settingsTeacher.description">Pour modifier votre mot de passe ou d'autres paramètres de votre compte</h2>
                     <div class="d-flex flex-column align-items-center" style="gap: 0.5rem;">
