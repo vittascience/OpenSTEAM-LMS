@@ -37,7 +37,11 @@ require_once(__DIR__ . "/header.html");
 // add script tag with demoStudent name to make it available on the whole site
 $demoStudent = str_replace('"', '', $demoStudent);
 $demoStudentDisplay = str_replace('"', '', $demoStudentDisplay);
-echo "<script>const demoStudentName = `{$demoStudent}`; const demoStudentDisplayDefault = `{$demoStudentDisplay}`; const onboardingEnabled = {$onboardingEnabled};</script>";
+// Languages offered by the settings modals: the shipped translations, narrowed by the host app's $classroomLangs if set
+$shippedLangs = array_map('basename', array_filter(glob(__DIR__ . '/assets/lang/*'), 'is_dir'));
+$classroomLangs = (isset($classroomLangs) ? array_values(array_intersect($classroomLangs, $shippedLangs)) : []) ?: $shippedLangs;
+$classroomLangsJson = json_encode($classroomLangs, JSON_HEX_TAG);
+echo "<script>const demoStudentName = `{$demoStudent}`; const demoStudentDisplayDefault = `{$demoStudentDisplay}`; const onboardingEnabled = {$onboardingEnabled}; const classroomLangs = {$classroomLangsJson};</script>";
 
 require_once(__DIR__ . "/home.html");
 
