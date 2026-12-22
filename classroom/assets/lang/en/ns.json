@@ -1583,5 +1583,12 @@
 		"decline": "No thanks",
 		"success": "Your request has been sent. You will receive an email once it has been processed.",
 		"error": "Unable to send your request."
+	},
+	"modals": {
+		"standard": {
+			"default": {
+				"exit": "Close the window"
+			}
+		}
 	}
 }

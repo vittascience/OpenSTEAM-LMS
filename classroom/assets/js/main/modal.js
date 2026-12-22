@@ -181,6 +181,12 @@ Modal.prototype.openModal = function (modal) {
     }
 }
 
+// A hidden modal never fires mouseleave: its exit button tooltip would stay on screen
+function hideModalTooltips(root) {
+    if (typeof bootstrap === 'undefined' || !bootstrap.Tooltip) return;
+    root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => bootstrap.Tooltip.getInstance(element)?.hide());
+}
+
 /**
  * 
  * @param {string} modal ID of the modal element
@@ -190,6 +196,7 @@ Modal.prototype.closeModal = function (modal) {
     const modalElement = document.getElementById(modal);
     
     if (ModalsOpenedModals.includes(modal)) {
+        hideModalTooltips(modalElement);
         this.resetMessage(modal);
         this.removeFocusTrap(modalElement);
         modalElement.removeAttribute('style');
@@ -219,6 +226,7 @@ Modal.prototype.closeAllModal = function () {
  * Close lastest modal opened
  */
 Modal.prototype.closeLatestModal = function () {
+    document.querySelectorAll('.vitta-modal').forEach(hideModalTooltips);
     $('.vitta-modal').hide()
 }
 /**

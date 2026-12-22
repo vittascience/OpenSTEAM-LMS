@@ -1900,5 +1900,12 @@
 		"decline": "Non merci",
 		"success": "Votre demande a été envoyée. Vous recevrez un mail dès qu’elle aura été traitée.",
 		"error": "Impossible d’envoyer votre demande."
+	},
+	"modals": {
+		"standard": {
+			"default": {
+				"exit": "Fermer la fenêtre"
+			}
+		}
 	}
 }
