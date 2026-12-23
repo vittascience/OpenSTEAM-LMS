@@ -539,16 +539,9 @@ $(document).ready(function() {
         }
     }
     
+    // Every observed node is a modal: ids such as "import-csv" don't end in "-modal" and must hide the backdrop too
     const observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-            if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
-                const target = mutation.target;
-                if (target.id && target.id.endsWith('-modal')) {
-                    //console.log('Modal style changed:', target.id, 'display:', window.getComputedStyle(target).display);
-                    checkAndUpdateBackdrop();
-                }
-            }
-        });
+        if (mutations.some((mutation) => mutation.type === 'attributes')) checkAndUpdateBackdrop();
     });
     
     function startObserving() {
