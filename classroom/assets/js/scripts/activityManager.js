@@ -326,7 +326,7 @@ function activitiesCreation(apps) {
         } else if (i18next.t(app.name, i18nOpts) != app.name) {
             nameField = `<h2 class="app-card-title mt-2" data-i18n="${app.name}"></h2>`;
         } else {
-            let appName = app.name.replaceAll("-", " ");
+            let appName = escapeStoredText(app.name.replaceAll("-", " "));
             nameField = `<h2 class="app-card-title mt-2">${appName}</h2>`;
         }
 
@@ -336,7 +336,7 @@ function activitiesCreation(apps) {
         } else if (i18next.t(app.description, i18nOpts) != app.description) {
             descriptionField = `<p class="app-card-description" data-i18n="${app.description}"></p>`;
         } else {
-            descriptionField = `<p class="app-card-description">${app.description}</p>`;
+            descriptionField = `<p class="app-card-description">${escapeStoredText(app.description)}</p>`;
         }
         
 
@@ -349,8 +349,8 @@ function activitiesCreation(apps) {
 
         htmlContent +=
           `
-            <div class="app-card" style="--border-color:${app.color};" data-app="${quoteAttr(app.name)}" onclick="${restrict}" onkeydown="if(event.key==='Enter'||event.key===' '){${restrict}}" tabindex="0" aria-label="${app.name}">
-              <img class="app-card-img" src="${app.image}" alt="${app.name}"/>
+            <div class="app-card" style="--border-color:${app.color};" data-app="${quoteAttr(app.name)}" onclick="${restrict}" onkeydown="if(event.key==='Enter'||event.key===' '){${restrict}}" tabindex="0" aria-label="${escapeStoredText(app.name)}">
+              <img class="app-card-img" src="${escapeStoredText(app.image)}" alt="${escapeStoredText(app.name)}"/>
               ${nameField}
               ${descriptionField}
             </div>

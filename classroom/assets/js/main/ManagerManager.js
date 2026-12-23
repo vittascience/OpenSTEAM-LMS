@@ -1094,7 +1094,7 @@ class managerManager {
                 { title: 'Droits', data: null, orderable: false, class: 'text-center', responsivePriority: 3, render: row => this.renderRights(row) },
                 {
                     title: 'Apps', data: null, orderable: false, responsivePriority: 4, render: row => (row.applications || []).map(a =>
-                        `<img src="${a?.image || _PATH + 'assets/media/no-app-icon.svg'}" alt="${a?.name || ''}" title="${a?.name || ''}" style="max-height:24px;" class="mx-1">`
+                        `<img src="${escapeStoredText(a?.image || _PATH + 'assets/media/no-app-icon.svg')}" alt="${escapeStoredText(a?.name)}" title="${escapeStoredText(a?.name)}" style="max-height:24px;" class="mx-1">`
                     ).join('')
                 },
                 { title: 'Premium', data: null, orderable: true, responsivePriority: 2, class: 'text-center', render: row => this.renderPremium(row.premiumData) },
@@ -1470,9 +1470,9 @@ class managerManager {
                 if (element.hasOwnProperty('applications')) {
                     element.applications.forEach(element_2 => {
                         if (element_2.image != null && element_2.image != "") {
-                            div_img += `<img src="${element_2.image}" data-bs-toggle="tooltip" alt="${element_2.name}" title="${element_2.name}" style="max-height: 24px;" class="mx-1">`;
+                            div_img += `<img src="${escapeStoredText(element_2.image)}" data-bs-toggle="tooltip" alt="${escapeStoredText(element_2.name)}" title="${escapeStoredText(element_2.name)}" style="max-height: 24px;" class="mx-1">`;
                         } else {
-                            div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${element_2.name}" title="${element_2.name}" style="max-height: 24px;" class="mx-1">`;
+                            div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${escapeStoredText(element_2.name)}" title="${escapeStoredText(element_2.name)}" style="max-height: 24px;" class="mx-1">`;
                         }
                     });
                 }
@@ -1480,9 +1480,9 @@ class managerManager {
                     `<tr tabindex="0" 
                         onclick="showGroupMembers(${element.id}, 1 ,${users_per_page}, ${users_sort})" 
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showGroupMembers(${element.id}, 1 ,${users_per_page}, ${users_sort});}"
-                        aria-label="Voir les membres du groupe ${escapeHtml(decodeStoredText(element.name))}">
-                        <th scope="row">${escapeHtml(decodeStoredText(element.name))}</th>
-                        <td>${escapeHtml(decodeStoredText(element.description))}</td>
+                        aria-label="Voir les membres du groupe ${escapeStoredText(element.name)}">
+                        <th scope="row">${escapeStoredText(element.name)}</th>
+                        <td>${escapeStoredText(element.description)}</td>
                         <td>
                             ${div_img}
                         </td>
@@ -1493,7 +1493,7 @@ class managerManager {
                             <a class="c-link-secondary" href="javascript:void(0)" tabindex="0"
                                onclick="event.stopPropagation();showupdateGroupModal(${element.id})"
                                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();showupdateGroupModal(${element.id});}"
-                               aria-label="Modifier le groupe ${escapeHtml(decodeStoredText(element.name))}">
+                               aria-label="Modifier le groupe ${escapeStoredText(element.name)}">
                                 <i class="fas fa-pencil-alt fa-2x" aria-hidden="true"></i>
                             </a>
                         </td>
@@ -1501,7 +1501,7 @@ class managerManager {
                             <a class="c-link-red" href="javascript:void(0)" tabindex="0"
                                onclick="event.stopPropagation();deleteGroup(${element.id})"
                                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();deleteGroup(${element.id});}"
-                               aria-label="Supprimer le groupe ${escapeHtml(decodeStoredText(element.name))}">
+                               aria-label="Supprimer le groupe ${escapeStoredText(element.name)}">
                                 <i class="fas fa-trash-alt fa-2x" aria-hidden="true"></i>
                             </a>
                         </td>
@@ -1548,24 +1548,24 @@ class managerManager {
                     if (element.hasOwnProperty('applications')) {
                         element.applications.forEach(element_2 => {
                             if (element_2.image != null && element_2.image != "") {
-                                div_img += `<img src="${element_2.image}" data-bs-toggle="tooltip" alt="${element_2.name}" title="${element_2.name}" style="max-height: 24px;" class="mx-1">`;
+                                div_img += `<img src="${escapeStoredText(element_2.image)}" data-bs-toggle="tooltip" alt="${escapeStoredText(element_2.name)}" title="${escapeStoredText(element_2.name)}" style="max-height: 24px;" class="mx-1">`;
                             } else {
-                                div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${element_2.name}" title="${element_2.name}" style="max-height: 24px;" class="mx-1">`;
+                                div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${escapeStoredText(element_2.name)}" title="${escapeStoredText(element_2.name)}" style="max-height: 24px;" class="mx-1">`;
                             }
                         });
                     }
                     data_table +=
                         `<tr>
-                            <th scope="row" onclick="showGroupMembers(${element.id}, 1 ,${users_per_page}, ${users_sort})">${escapeHtml(decodeStoredText(element.name))}</i></th>
-                            <td>${escapeHtml(decodeStoredText(element.description))}</td>
+                            <th scope="row" onclick="showGroupMembers(${element.id}, 1 ,${users_per_page}, ${users_sort})">${escapeStoredText(element.name)}</i></th>
+                            <td>${escapeStoredText(element.description)}</td>
                             <td>
                                 ${div_img}
                             </td>
                             <td>
-                                <a class="c-link-secondary" href="javascript:void(0)" onclick="showupdateGroupModal(${element.id})" aria-label="Modifier le groupe ${escapeHtml(decodeStoredText(element.name))}"><i class="fas fa-pencil-alt fa-2x" aria-hidden="true"></i></a>
+                                <a class="c-link-secondary" href="javascript:void(0)" onclick="showupdateGroupModal(${element.id})" aria-label="Modifier le groupe ${escapeStoredText(element.name)}"><i class="fas fa-pencil-alt fa-2x" aria-hidden="true"></i></a>
                             </td>
                             <td>
-                                <a class="c-link-red" href="javascript:void(0)" onclick="deleteGroup(${element.id})" aria-label="Supprimer le groupe ${escapeHtml(decodeStoredText(element.name))}"><i class="fas fa-trash-alt fa-2x" aria-hidden="true"></i></a>
+                                <a class="c-link-red" href="javascript:void(0)" onclick="deleteGroup(${element.id})" aria-label="Supprimer le groupe ${escapeStoredText(element.name)}"><i class="fas fa-trash-alt fa-2x" aria-hidden="true"></i></a>
                             </td>
                         </tr>`;
                 }

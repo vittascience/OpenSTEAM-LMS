@@ -4,3 +4,7 @@ function decodeStoredText(value) {
     textarea.innerHTML = String(value ?? '');
     return textarea.value;
 }
+
+function escapeStoredText(value) {
+    return escapeHtml(decodeStoredText(value));
+}

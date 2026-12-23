@@ -1812,7 +1812,7 @@ function updateAppForUser(methodName = "update") {
             if (app.iconClass) {
                 labelChildren.push(el("i", { class: app.iconClass, ariaHidden: "true" }), " ");
             }
-            labelChildren.push(app.nameHtml ? { html: app.nameHtml } : (app.name ?? ""));
+            labelChildren.push(app.nameHtml ? { html: app.nameHtml } : decodeStoredText(app.name));
 
             const label = el(
                 "label",
@@ -2082,7 +2082,7 @@ function showupdateUserModal(id) {
             const label = document.createElement('label');
             label.className = 'form-check-label';
             label.setAttribute('for', `group_app_${application.id}`);
-            label.textContent = application.name;
+            label.textContent = decodeStoredText(application.name);
 
             line.appendChild(input);
             line.appendChild(label);
@@ -2700,7 +2700,7 @@ function optionsGroupApplications($type) {
                 stringhtml += `<div class="c-checkbox">
                 <input class="form-check-input app" type="checkbox" value="${element.id}" id="application_${element.id}">
                 <label class="form-check-label font-weight-bold mb-2" for="application_${element.id}" style="color: var(--classroom-primary)">
-                    ${element.name}
+                    ${escapeStoredText(element.name)}
                 </label>
                 <br>
                 <div class="activity-add-form c-secondary-form" id="apps_restriction_${element.id}" style="display:none;">
@@ -2718,7 +2718,7 @@ function optionsGroupApplications($type) {
                 stringhtml += `<div class="c-checkbox">
                 <input class="form-check-input app" type="checkbox" checked value="${element.id}" id="application_${element.id}">
                 <label class="form-check-label font-weight-bold mb-2" for="application_${element.id}" style="color: var(--classroom-primary)">
-                    ${element.name}
+                    ${escapeStoredText(element.name)}
                 </label>
                 <br>
                 <div class="activity-add-form c-secondary-form" id="apps_restriction_${element.id}">
@@ -2886,7 +2886,7 @@ function renderApplications(userData, groups) {
                 html += `
                     <div class="c-checkbox">
                         <input class="form-check-input" type="checkbox" name="group_app" id="group_app_${application.id}" value="${application.id}" ${checked}>
-                        <label class="form-check-label" for="group_app_${application.id}">${application.name}</label>
+                        <label class="form-check-label" for="group_app_${application.id}">${escapeStoredText(application.name)}</label>
                     </div>`;
             });
         }
@@ -3151,7 +3151,7 @@ function buildApplicationsList(actualGroupId) {
         const label = document.createElement('label');
         label.classList.add('form-check');
         label.setAttribute('for', `group_app_${app.id}`);
-        label.innerText = app.name;
+        label.innerText = decodeStoredText(app.name);
         div.appendChild(input);
         div.appendChild(label);
         frag.appendChild(div);
@@ -3327,7 +3327,7 @@ function isUserAppsOutDated() {
             Apps.forEach(app => {
                 const event = new Date(app.date_end.date);
                 let stringToShow = i18next.t('manager.account.subscriptionOudated');
-                stringToShow = stringToShow.replace("APPNAME", app.app.name);
+                stringToShow = stringToShow.replace("APPNAME", escapeStoredText(app.app.name));
                 stringToShow = stringToShow.replace("DATE", event.toLocaleDateString());
                 text += stringToShow;
             });
@@ -3345,7 +3345,7 @@ function isGroupAppsOutDated(group_id) {
             Apps.forEach(app => {
                 const event = new Date(app.date_end.date);
                 let stringToShow = i18next.t('manager.account.subscriptionOudated');
-                stringToShow = stringToShow.replace("APPNAME", app.app.name);
+                stringToShow = stringToShow.replace("APPNAME", escapeStoredText(app.app.name));
                 stringToShow = stringToShow.replace("DATE", event.toLocaleDateString());
                 text += stringToShow;
             });
@@ -3398,7 +3398,7 @@ function showMonitoring(data) {
 
         data.applications.forEach(app => {
             html += `<tr>
-                        <td>${app.name}</td>
+                        <td>${escapeStoredText(app.name)}</td>
                         <td>${app.activityLimit}</td>
                         <td>${app.actualTeachers}</td>
                         <td>${app.activityMaxPerTeacher}</td>
@@ -3493,21 +3493,21 @@ function getAndShowApps() {
 
             let divImg = "";
             if (application.image != null && application.image != "") {
-                divImg = `<img src="${application.image}" class="app_image_preview" alt="Icône de l'application ${application.name}">`
+                divImg = `<img src="${escapeStoredText(application.image)}" class="app_image_preview" alt="Icône de l'application ${escapeStoredText(application.name)}">`
             } else {
                 divImg = "None";
             }
 
             htmlApps += `<tr>
                             <td>${divImg}</td>
-                            <td class="font-weight-bold">${application.name}</td>
-                            <td>${application.description}</td>
+                            <td class="font-weight-bold">${escapeStoredText(application.name)}</td>
+                            <td>${escapeStoredText(application.description)}</td>
                             <td>${application.max_per_teachers}</td>
                             <td>
-                                <a class="c-link-secondary" href="javascript:void(0)" onclick="updateApp(${application.id})" aria-label="Modifier l'application ${application.name}"><i class="fas fa-pencil-alt fa-2x" aria-hidden="true"></i></a>
+                                <a class="c-link-secondary" href="javascript:void(0)" onclick="updateApp(${application.id})" aria-label="Modifier l'application ${escapeStoredText(application.name)}"><i class="fas fa-pencil-alt fa-2x" aria-hidden="true"></i></a>
                             </td>
                             <td>
-                                <a class="c-link-red" href="javascript:void(0)" onclick="deleteApp(${application.id}, this.dataset.name)" data-name="${quoteAttr(application.name)}" aria-label="Supprimer l'application ${application.name}"><i class="fas fa-trash-alt fa-2x" aria-hidden="true"></i></a>
+                                <a class="c-link-red" href="javascript:void(0)" onclick="deleteApp(${application.id}, this.dataset.name)" data-name="${escapeStoredText(application.name)}" aria-label="Supprimer l'application ${escapeStoredText(application.name)}"><i class="fas fa-trash-alt fa-2x" aria-hidden="true"></i></a>
                             </td>
                         </tr>`;
         });
@@ -3608,12 +3608,12 @@ function checkLtiFields(type) {
 function updateApp(app_id) {
     resetInputApplications();
     mainManager.getmanagerManager().getApplicationById(app_id).then((response) => {
-        $('#app_update_name').val(response.name);
-        $('#app_update_description').val(response.description);
+        $('#app_update_name').val(decodeStoredText(response.name));
+        $('#app_update_description').val(decodeStoredText(response.description));
         if (response.color != "") {
             $('#app_update_color').val(response.color);
         }
-        $('#app_update_image').val(response.image);
+        $('#app_update_image').val(decodeStoredText(response.image));
         $('#app_update_id').val(response.id);
         $('#app_update_activity_restriction_value').val(response.max_per_teachers);
 
@@ -3622,14 +3622,14 @@ function updateApp(app_id) {
         if (response.hasOwnProperty('lti')) {
             $('#update_isLti').prop('checked', true);
             $('#update_inputs-lti').show();
-            $('#update_clientId').val(response.lti.clientId);
-            $('#update_deploymentId').val(response.lti.deploymentId);
-            $('#update_toolUrl').val(response.lti.toolUrl);
-            $('#update_publicKeySet').val(response.lti.publicKeySet);
-            $('#update_loginUrl').val(response.lti.loginUrl);
-            $('#update_redirectionUrl').val(response.lti.redirectionUrl);
-            $('#update_deepLinkUrl').val(response.lti.deepLinkUrl);
-            $('#update_privateKey').val(response.lti.privateKey);
+            $('#update_clientId').val(decodeStoredText(response.lti.clientId));
+            $('#update_deploymentId').val(decodeStoredText(response.lti.deploymentId));
+            $('#update_toolUrl').val(decodeStoredText(response.lti.toolUrl));
+            $('#update_publicKeySet').val(decodeStoredText(response.lti.publicKeySet));
+            $('#update_loginUrl').val(decodeStoredText(response.lti.loginUrl));
+            $('#update_redirectionUrl').val(decodeStoredText(response.lti.redirectionUrl));
+            $('#update_deepLinkUrl').val(decodeStoredText(response.lti.deepLinkUrl));
+            $('#update_privateKey').val(decodeStoredText(response.lti.privateKey));
         }
         openModalInState('#update-app-manager');
         updateImg('app_update_image');

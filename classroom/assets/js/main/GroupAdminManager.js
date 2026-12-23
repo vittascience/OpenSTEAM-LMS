@@ -99,16 +99,16 @@ class GroupAdminManager {
                 if (element.hasOwnProperty('applications')) {
                     element.applications.forEach(element_2 => {
                         if (element_2.image != null && element_2.image != "") {
-                            div_img += `<img src="${element_2.image}" data-bs-toggle="tooltip" alt="${element_2.name}" title="${element_2.name}" style="max-height: 24px;" class="mx-1">`;
+                            div_img += `<img src="${escapeStoredText(element_2.image)}" data-bs-toggle="tooltip" alt="${escapeStoredText(element_2.name)}" title="${escapeStoredText(element_2.name)}" style="max-height: 24px;" class="mx-1">`;
                         } else {
-                            div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${element_2.name}" title="${element_2.name}" style="max-height: 24px;" class="mx-1">`;
+                            div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${escapeStoredText(element_2.name)}" title="${escapeStoredText(element_2.name)}" style="max-height: 24px;" class="mx-1">`;
                         }
                     });
                 }
                 data_table +=
                     `<tr>
-                        <th scope="row">${escapeHtml(decodeStoredText(element.name))}</i></th>
-                        <td>${escapeHtml(decodeStoredText(element.description))}</td>
+                        <th scope="row">${escapeStoredText(element.name)}</i></th>
+                        <td>${escapeStoredText(element.description)}</td>
                         <td>
                             ${div_img}
                         </td>
@@ -344,9 +344,9 @@ class GroupAdminManager {
         if (element.hasOwnProperty('applicationsFromGroups')) {
             element.applicationsFromGroups.forEach(app => {
                 if (app.image && app.image !== "") {
-                    div_img += `<img src="${app.image}" data-bs-toggle="tooltip" alt="${app.name}" title="${app.name}" style="max-height: 24px;" class="mx-1">`;
+                    div_img += `<img src="${escapeStoredText(app.image)}" data-bs-toggle="tooltip" alt="${escapeStoredText(app.name)}" title="${escapeStoredText(app.name)}" style="max-height: 24px;" class="mx-1">`;
                 } else {
-                    div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${app.name}" title="${app.name}" style="max-height: 24px;" class="mx-1">`;
+                    div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${escapeStoredText(app.name)}" title="${escapeStoredText(app.name)}" style="max-height: 24px;" class="mx-1">`;
                 }
             });
         }
@@ -404,9 +404,9 @@ class GroupAdminManager {
                     if (element.hasOwnProperty('applicationsFromGroups')) {
                         element.applicationsFromGroups.forEach(element_2 => {
                             if (element_2.image != null && element_2.image != "") {
-                                div_img += `<img src="${element_2.image}" data-bs-toggle="tooltip" alt="${element_2.name}" title="${element_2.name}" style="max-height: 24px;" class="mx-1">`;
+                                div_img += `<img src="${escapeStoredText(element_2.image)}" data-bs-toggle="tooltip" alt="${escapeStoredText(element_2.name)}" title="${escapeStoredText(element_2.name)}" style="max-height: 24px;" class="mx-1">`;
                             } else {
-                                div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${element_2.name}" title="${element_2.name}" style="max-height: 24px;" class="mx-1">`;
+                                div_img += `<img src="assets/media/no-app-icon.svg" data-bs-toggle="tooltip" alt="${escapeStoredText(element_2.name)}" title="${escapeStoredText(element_2.name)}" style="max-height: 24px;" class="mx-1">`;
                             }
                         });
                     }

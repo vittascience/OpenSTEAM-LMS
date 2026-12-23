@@ -58,14 +58,19 @@ if ($isUpdate != null && $updateUrl != null) {
 }
 
 $loginHint = htmlspecialchars(signLtiLoginHint($loginHint, $ltiTool), ENT_QUOTES);
+// Tool settings may still be stored HTML-encoded: decode once, then escape for the attribute
+$loginUrl = htmlspecialchars(html_entity_decode($ltiTool->getLoginUrl(), ENT_QUOTES), ENT_QUOTES);
+$clientId = htmlspecialchars(html_entity_decode($ltiTool->getClientId(), ENT_QUOTES), ENT_QUOTES);
+$deploymentId = htmlspecialchars(html_entity_decode($ltiTool->getDeploymentId(), ENT_QUOTES), ENT_QUOTES);
+$deepLinkUrl = htmlspecialchars(html_entity_decode($ltiTool->getDeepLinkUrl(), ENT_QUOTES), ENT_QUOTES);
 
 echo "
-<form name='lti_teacher_login_form' action='{$ltiTool->getLoginUrl()}' method='post'>
+<form name='lti_teacher_login_form' action='{$loginUrl}' method='post'>
 	<input id='lti_teacher_iss' type='hidden' name='iss' value='{$platform_url}' />
 	<input id='lti_teacher_login_hint' type='hidden' name='login_hint' value='{$loginHint}' />
-	<input id='lti_teacher_client_id' type='hidden' name='client_id' value='{$ltiTool->getClientId()}' />
-	<input id='lti_teacher_deployment_id' type='hidden' name='deployment_id' value='{$ltiTool->getDeploymentId()}' />
-	<input id='lti_teacher_target_link_uri' type='hidden' name='target_link_uri' value='{$ltiTool->getDeepLinkUrl()}' />
+	<input id='lti_teacher_client_id' type='hidden' name='client_id' value='{$clientId}' />
+	<input id='lti_teacher_deployment_id' type='hidden' name='deployment_id' value='{$deploymentId}' />
+	<input id='lti_teacher_target_link_uri' type='hidden' name='target_link_uri' value='{$deepLinkUrl}' />
 </form>";
 
 echo "

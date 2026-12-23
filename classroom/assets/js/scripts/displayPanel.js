@@ -767,7 +767,7 @@ function getIntelFromClasses() {
             $('#list-classes').append(`
             <label class="c-radio mb-3">
                 <input type="radio" name="classroom" id="${element.classroom.link}" value="${element.classroom.link}" ${e == 0 ? "checked" : ""} />
-                ${escapeHtml(decodeStoredText(element.classroom.name))}
+                ${escapeStoredText(element.classroom.name)}
             </label>`)
         });
         $('.no-classes').remove()

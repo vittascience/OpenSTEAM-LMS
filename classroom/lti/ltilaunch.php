@@ -91,12 +91,15 @@ $loginHint = signLtiLoginHint([
 ], $ltiTool);
 $loginHint = htmlspecialchars($loginHint, ENT_QUOTES);
 $targetLinkUri = htmlspecialchars($targetLinkUri, ENT_QUOTES);
+// Tool settings may still be stored HTML-encoded: decode once, then escape for the attribute
+$loginUrl = htmlspecialchars(html_entity_decode($ltiTool->getLoginUrl(), ENT_QUOTES), ENT_QUOTES);
+$clientId = htmlspecialchars(html_entity_decode($ltiTool->getClientId(), ENT_QUOTES), ENT_QUOTES);
 
 echo "
-<form name='lti_student_login_form' action='{$ltiTool->getLoginUrl()}' method='post'>
+<form name='lti_student_login_form' action='{$loginUrl}' method='post'>
 	<input id='lti_student_iss' type='hidden' name='iss' value='{$platform_url}' />
 	<input id='lti_student_login_hint' type='hidden' name='login_hint' value='{$loginHint}' />
-	<input id='lti_student_client_id' type='hidden' name='client_id' value='{$ltiTool->getClientId()}' />
+	<input id='lti_student_client_id' type='hidden' name='client_id' value='{$clientId}' />
 	<input id='lti_student_target_link_uri' type='hidden' name='target_link_uri' value='{$targetLinkUri}' />
 </form>";
 
