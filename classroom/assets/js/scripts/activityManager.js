@@ -696,7 +696,7 @@ function manageTagList(taglist) {
         tagDiv.classList.add('m-2');
         tagDiv.classList.add('px-2');
         tagDiv.classList.add('c-btn-primary');
-        tagDiv.innerHTML = tag.name + '<i class="fas fa-times ms-2"></i>';
+        tagDiv.innerHTML = escapeStoredText(tag.name) + '<i class="fas fa-times ms-2"></i>';
         eTagList.appendChild(tagDiv);
     }
 

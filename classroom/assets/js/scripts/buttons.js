@@ -1155,7 +1155,7 @@ function filterTeacherFolderInList(keywords = [], asc = true) {
         expression += ')'
     }
     regExp = new RegExp(expression)
-    let list = foldersManager.userFolders.filter(x => regExp.test(x.name.toUpperCase()))
+    let list = foldersManager.userFolders.filter(x => regExp.test(decodeStoredText(x.name).toUpperCase()))
     if (asc) {
         return list.sort(function (a, b) {
             return a["id"] - b["id"];

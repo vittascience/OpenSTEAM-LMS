@@ -141,7 +141,7 @@ class FoldersManager {
         this.resetInputs();
         this.actualFolder = folderId;
         let folder = this.getFolderById(folderId);
-        $("#folder_update_name").val(folder.name);
+        $("#folder_update_name").val(decodeStoredText(folder.name));
         pseudoModal.openModal("folder-manager-modal");
         $("#update-folder-manager").show();
     }
@@ -210,7 +210,7 @@ class FoldersManager {
         let alreadyExist = this.returnIfFolderExist(folder.id);
 
         if (!alreadyExist) {
-            this.treeFolder.append(`<span class="chevron-breadcrumb"> <i class="fas fa-chevron-right"></i> </span> <button class="btn c-btn-outline-primary folder-breadcrumb-item" data-id="${folder.id}" onclick="foldersManager.goToFolder(${folder.id})"><i class="fas fa-folder-open folder-breadcrumb"></i> ${folder.name}</button>`);
+            this.treeFolder.append(`<span class="chevron-breadcrumb"> <i class="fas fa-chevron-right"></i> </span> <button class="btn c-btn-outline-primary folder-breadcrumb-item" data-id="${folder.id}" onclick="foldersManager.goToFolder(${folder.id})"><i class="fas fa-folder-open folder-breadcrumb"></i> ${escapeStoredText(folder.name)}</button>`);
         }
     }
 
@@ -284,7 +284,7 @@ class FoldersManager {
 
         idOfParents.reverse().forEach(folder => {
             if (folder != null && folder.id != undefined) {
-                this.treeFolder.append(`<span class="chevron-breadcrumb"> <i class="fas fa-chevron-right"></i> </span>  <button class="btn c-btn-outline-primary" onclick="foldersManager.goToFolder(${folder.id})"><i class="fas fa-folder-open folder-breadcrumb"></i> ${folder.name}</button>`);
+                this.treeFolder.append(`<span class="chevron-breadcrumb"> <i class="fas fa-chevron-right"></i> </span>  <button class="btn c-btn-outline-primary" onclick="foldersManager.goToFolder(${folder.id})"><i class="fas fa-folder-open folder-breadcrumb"></i> ${escapeStoredText(folder.name)}</button>`);
             }
         });
     }
@@ -376,10 +376,10 @@ class FoldersManager {
             }
         }
         if ((folder.id == this.objectId && this.isSeek == false) || (isOneOfParents && this.isSeek == false)) {
-            content = `<label>📁 - ${folder.name}</label>`;
+            content = `<label>📁 - ${escapeStoredText(folder.name)}</label>`;
         } else {
             content = `<input type="radio" name="tree-structure" id="${randomString}" data-id="${folder.id}">
-                       <label for="${randomString}"><i class="fas fa-folder-open folder-breadcrumb"></i> - ${folder.name}</label>`;
+                       <label for="${randomString}"><i class="fas fa-folder-open folder-breadcrumb"></i> - ${escapeStoredText(folder.name)}</label>`;
         }
         return content;
     }

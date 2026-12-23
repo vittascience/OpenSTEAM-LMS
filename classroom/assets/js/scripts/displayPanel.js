@@ -335,10 +335,10 @@ async function tagManagement() {
 
                 let parentTagElement = document.getElementById(`parent-tag-${parentTagId}`);
                 if (parentTagElement) {
-                    parentTagElement.innerHTML += `<option value="${tag.id}">${tag.name}</option>`;
+                    parentTagElement.innerHTML += `<option value="${tag.id}">${escapeStoredText(tag.name)}</option>`;
                 } else {
-                    tagListSelect.innerHTML += `<optgroup label="${parentTagName}" id="parent-tag-${parentTagId}">
-                            <option value="${tag.id}">${tag.name}</option>
+                    tagListSelect.innerHTML += `<optgroup label="${escapeStoredText(parentTagName)}" id="parent-tag-${parentTagId}">
+                            <option value="${tag.id}">${escapeStoredText(tag.name)}</option>
                         </optgroup>`;
                 }
 
@@ -348,13 +348,13 @@ async function tagManagement() {
         if (tagDropdown) {
             if (tag.parentTag == null) {
                 tagDropdown.innerHTML += `<fieldset id="field-${tag.id}" class="my-2">
-                    <legend class="mx-2 vitta-modal-title">${tag.name}</legend>
+                    <legend class="mx-2 vitta-modal-title">${escapeStoredText(tag.name)}</legend>
                     </fieldset>`;
             } else {
                 let parentDiv = document.getElementById(`field-${tag.parentTag.id}`);
                 parentDiv.innerHTML += `<div class="dropdown-item c-checkbox">
-                    <input class="form-check-input" data-id="${tag.id}" data-name="${tag.name}" type="checkbox" id="filter-activity-type-${tag.name}">
-                    <label class="form-check-label" for="filter-activity-type-${tag.name}" id="filter-${tag.name}">${tag.name}</label>
+                    <input class="form-check-input" data-id="${tag.id}" data-name="${escapeStoredText(tag.name)}" type="checkbox" id="filter-activity-type-${escapeStoredText(tag.name)}">
+                    <label class="form-check-label" for="filter-activity-type-${escapeStoredText(tag.name)}" id="filter-${escapeStoredText(tag.name)}">${escapeStoredText(tag.name)}</label>
                     </div>`
             }
         }

@@ -260,10 +260,10 @@ function teacherFolder(folder, displayStyle) {
   let content = "";
   if (displayStyle == "card") {
       content = `
-      <div class="folder-item" data-id="${folder.id}" aria-label="Dossier ${folder.name}" tabindex="-1">
+      <div class="folder-item" data-id="${folder.id}" aria-label="Dossier ${escapeStoredText(folder.name)}" tabindex="-1">
           <div style="position: relative;">
               <div class="folder-card" role="button" data-id="${folder.id}" tabindex="0"
-                  aria-label="${i18next.t('classroom.activities.seekFolder')} ${folder.name}"
+                  aria-label="${i18next.t('classroom.activities.seekFolder')} ${escapeStoredText(folder.name)}"
                   onclick="if(!event.target.closest('.dropdown')) { this.click(); }"
                   onkeydown="if((event.key==='Enter'||event.key===' ') && !event.target.closest('.dropdown')) { event.preventDefault(); this.click(); }"
               >
@@ -284,7 +284,7 @@ function teacherFolder(folder, displayStyle) {
                     data-bs-toggle="dropdown"
                     aria-haspopup="true"
                     aria-expanded="false"
-                    aria-label="${i18next.t('words.options')} ${folder.name}"
+                    aria-label="${i18next.t('words.options')} ${escapeStoredText(folder.name)}"
                     onclick="event.stopPropagation()"
                     style="border: none; background: none; color: inherit;">
                     <i class="fas fa-cog fa-2x" aria-hidden="true"></i>
@@ -295,14 +295,14 @@ function teacherFolder(folder, displayStyle) {
                       <button class="dropdown-item classroom-clickable col-12" role="menuitem" onclick="event.stopPropagation(); foldersManager.deleteFolder(${folder.id})">${capitalizeFirstLetter(i18next.t('manager.buttons.delete'))}</button>
                   </ul>
               </div>
-              <h2 data-bs-toggle="tooltip" title="${folder.name}" class="activity-item-title">${folder.name}</h2>
+              <h2 data-bs-toggle="tooltip" title="${escapeStoredText(folder.name)}" class="activity-item-title">${escapeStoredText(folder.name)}</h2>
           </div>
       </div>
       `
     } else if (displayStyle == "list") {
         content = `<div class="row folder-item-list" 
                         data-id="${folder.id}" 
-                        aria-label="Dossier ${folder.name}">
+                        aria-label="Dossier ${escapeStoredText(folder.name)}">
                         <div class="container-draggable">
                             <div class="folder-list" data-id="${folder.id}">
                                 <div class="folder-list-icon">
@@ -310,7 +310,7 @@ function teacherFolder(folder, displayStyle) {
                                 </div>
                                 
                                 <div class="folder-list-title" role="heading" aria-level="3">
-                                    ${folder.name}
+                                    ${escapeStoredText(folder.name)}
                                 </div>
 
                                 <div class="folder-list-options dropdown">
@@ -320,7 +320,7 @@ function teacherFolder(folder, displayStyle) {
                                         data-bs-toggle="dropdown" 
                                         aria-haspopup="true" 
                                         aria-expanded="false"
-                                        aria-label="${i18next.t('words.options')} ${folder.name}"
+                                        aria-label="${i18next.t('words.options')} ${escapeStoredText(folder.name)}"
                                         style="border: none; background: none; color: inherit;"
                                         onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); return false; }">
                                         <i class="fas fa-cog fa-2x" aria-hidden="true"></i>
