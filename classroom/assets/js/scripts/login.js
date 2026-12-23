@@ -105,7 +105,7 @@ function findClassroomToConnect(linkC) {
         
         if (response.exist) {
             $('#classroom-login-account, #classroom-create-account').show();
-            $('#classroom-desc').html(response.link.toUpperCase() + ' - CLASSE \"' + response.name + '\"');
+            $('#classroom-desc').text(response.link.toUpperCase() + ' - CLASSE "' + decodeStoredText(response.name) + '"');
             if (response.isBlocked == true) {
                 let blockedClassDivElt = document.createElement("div");
                 blockedClassDivElt.id = "blocked-class";

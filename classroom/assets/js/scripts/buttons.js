@@ -1229,7 +1229,7 @@ function findClassroomToConnect(linkC) {
         var title = '';
         history.pushState(state, title, link);
         if (classroom != false) {
-            $('#classroom-desc').html('Classe ' + classroom[0].name + ", code " + classroom[0].link);
+            $('#classroom-desc').text('Classe ' + decodeStoredText(classroom[0].name) + ", code " + classroom[0].link);
         } else {
             $('#classroom-desc').html(i18next.t("classroom.login.noClass"))
 

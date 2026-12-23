@@ -2893,6 +2893,7 @@
 <script src="assets/js/main/BreadcrumbManager.js"></script>
 <!-- build:js-classroom -->
 <script src="assets/js/utils/get.js"></script>
+<script src="assets/js/utils/storedText.js"></script>
 <script src="assets/js/utils/url.js"></script>
 <script src="assets/js/utils/parsingJson.js"></script>
 <script src="assets/js/utils/text.js"></script>
@@ -3002,7 +3003,7 @@ async function handleRegularUserFlow(onEnd) {
 // ———————— Classroom (users "student") ————————
 async function handleStudentUserFlow(user) {
     const classroom = await Main.getClassroomManager().getMyClassroom(user.id);
-    $('#classroom-name').text(classroom.name);
+    $('#classroom-name').text(decodeStoredText(classroom.name));
     ClassroomSettings.classroom = classroom.link;
 
     const panel = $_GET('panel');

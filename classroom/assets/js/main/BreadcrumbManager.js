@@ -146,7 +146,7 @@ class BreadcrumbManager {
         btnBC.classList.add('btn', 'c-btn-outline-primary');
         btnBC.setAttribute('type', 'button');
         btnBC.setAttribute('onclick', "navigatePanel('classroom-dashboard-classes-panel-teacher', 'dashboard-classes-teacher')");
-        btnBC.innerHTML = translation;
+        btnBC.textContent = translation;
 
         btnBC.addEventListener('click', () => {
             navigatePanel('classroom-table-panel-teacher', 'dashboard-classes-teacher', link)

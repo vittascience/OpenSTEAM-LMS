@@ -368,7 +368,7 @@ function classeItem(classe, nbStudents, students, overridePendingCorrections = n
         <div 
             role="button"
             tabindex="0"
-            aria-label="Classe ${classe.name} avec ${nbStudents} élèves"
+            aria-label="Classe ${escapeHtml(decodeStoredText(classe.name))} avec ${nbStudents} élèves"
             onclick="if(!event.target.closest('.dropdown')) { this.click(); }"
             onkeydown="if(event.key==='Enter'||event.key===' ') { if(!event.target.closest('.dropdown')) { event.preventDefault(); this.click(); } }">
           <div class="class-card-top" data-id="${classe.id}" data-link="${classe.link}">
@@ -376,7 +376,7 @@ function classeItem(classe, nbStudents, students, overridePendingCorrections = n
           </div>`
 
     html += `<div class="class-card-mid">
-                <h2 class="activity-item-title">${classe.name}</h2>
+                <h2 class="activity-item-title">${escapeHtml(decodeStoredText(classe.name))}</h2>
             </div>`
 
     html += `<div class="class-card-bot">
@@ -460,13 +460,13 @@ function classeList(classe, ref = null) {
                 <label for="class-${classe.classroom.id}" 
                     tabindex="0" 
                     aria-describedby="class-status-${classe.classroom.id}"
-                    onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); document.getElementById('class-${classe.classroom.id}').click(); }">${classe.classroom.name}</label>
+                    onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); document.getElementById('class-${classe.classroom.id}').click(); }">${escapeHtml(decodeStoredText(classe.classroom.name))}</label>
                 <span id="class-status-${classe.classroom.id}" class="sr-only">${checkedClass ? i18next.t('words.selected') : i18next.t('words.notSelected')}</span>
             </div>
 
             <button class="student-list-button" 
                 data-id="${classe.classroom.id}"
-                aria-label="${i18next.t('words.show')} ${i18next.t('words.students')} ${classe.classroom.name}"
+                aria-label="${i18next.t('words.show')} ${i18next.t('words.students')} ${escapeHtml(decodeStoredText(classe.classroom.name))}"
                 aria-expanded="false"
                 tabindex="0"
                 onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); $(this).click(); }">

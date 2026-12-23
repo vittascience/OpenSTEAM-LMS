@@ -209,7 +209,7 @@ function persistDeleteClassroom() {
             const classroomFullName = classroom.group != null ? `${classroom.name}-${classroom.group}` : `${classroom.name}`;
             deleteClassroomInList(classroom.link);
             classroomsDisplay();
-            displayNotification('#notif-div', "classroom.notif.classroomDeleted", "success", `'{"classroomName": "${classroomFullName}"}'`);
+            displayNotification('#notif-div', "classroom.notif.classroomDeleted", "success", notifOptions({ classroomName: decodeStoredText(classroomFullName) }));
             pseudoModal.closeAllModal();
         })
         ClassroomSettings.classroom = null;
@@ -324,7 +324,7 @@ document.querySelector('#classroom-create-form').addEventListener('submit', (e) 
                         if(response.errorType){
                             displayNotification('#notif-div', `classroom.notif.${response.errorType}`, "error");
                         } else{
-                            displayNotification('#notif-div', "classroom.notif.classCreatedButNotUsers", "error", `'{"classroomName": "${classroom.name}", "learnerNumber": "${response.currentLearnerCount+response.addedLearnerNumber}"}'`);
+                            displayNotification('#notif-div', "classroom.notif.classCreatedButNotUsers", "error", notifOptions({ classroomName: decodeStoredText(classroom.name), learnerNumber: response.currentLearnerCount + response.addedLearnerNumber }));
                         }
                         
                         Main.getClassroomManager().getClasses(Main.getClassroomManager()).then(() => {
@@ -335,7 +335,7 @@ document.querySelector('#classroom-create-form').addEventListener('submit', (e) 
                         Main.getClassroomManager().getClasses(Main.getClassroomManager()).then(() => {
                             ClassroomSettings.classroom = classroom.link;
                             addUserAndGetDashboard(classroom.link);
-                            displayNotification('#notif-div', "classroom.notif.classroomCreated", "success", `'{"classroomName": "${classroom.name}"}'`);
+                            displayNotification('#notif-div', "classroom.notif.classroomCreated", "success", notifOptions({ classroomName: decodeStoredText(classroom.name) }));
                             e.submitter.disabled = false;
                         });
                     }
@@ -344,7 +344,7 @@ document.querySelector('#classroom-create-form').addEventListener('submit', (e) 
                 Main.getClassroomManager().getClasses(Main.getClassroomManager()).then(() => {
                     ClassroomSettings.classroom = classroom.link;
                     addUserAndGetDashboard(classroom.link);
-                    displayNotification('#notif-div', "classroom.notif.classroomCreated", "success", `'{"classroomName": "${classroom.name}"}'`);
+                    displayNotification('#notif-div', "classroom.notif.classroomCreated", "success", notifOptions({ classroomName: decodeStoredText(classroom.name) }));
                     e.submitter.disabled = false;
                 });
             }
@@ -1050,11 +1050,11 @@ function displayStudentsInClassroom(students, link=false) {
     document.querySelector('#export-class-container').innerHTML = '';
     
     // Display the classroom name
-    const classroomName = getClassroomInListByLink(ClassroomSettings.classroom)[0].classroom.name;
+    const classroomName = decodeStoredText(getClassroomInListByLink(ClassroomSettings.classroom)[0].classroom.name);
     const classroomId = getClassroomInListByLink(ClassroomSettings.classroom)[0].classroom.id;
     const reducedclassroomName = classroomName.length > 16 ? `${classroomName.substring(0, 16)}...` : classroomName;
 
-    document.querySelector('#header-table-teach').innerHTML = `<th class="table-title" style="max-width: 250px; font-size: 14pt; text-align: left; height: 3em;" data-bs-toggle="tooltip" title="${classroomName}" role="columnheader" aria-label="Nom de la classe">${reducedclassroomName}</th>`;
+    document.querySelector('#header-table-teach').innerHTML = `<th class="table-title" style="max-width: 250px; font-size: 14pt; text-align: left; height: 3em;" data-bs-toggle="tooltip" title="${escapeHtml(classroomName)}" role="columnheader" aria-label="Nom de la classe">${escapeHtml(reducedclassroomName)}</th>`;
 
     $('#is-monochrome').attr('data-link', link);
     $('#is-anonymised').attr('data-link', link);
@@ -1511,6 +1511,11 @@ document.body.addEventListener('click', function (event) {
 
 function getRandomInt(max) {
     return Math.floor(Math.random() * Math.floor(max));
+}
+
+// Notification options as a quoted data attribute; values are rendered as text, so i18next must not escape them again
+function notifOptions(values) {
+    return `'${escapeHtml(JSON.stringify({ ...values, interpolation: { escapeValue: false } }))}'`;
 }
 
 function displayNotification(div, message, status, options = '{}', timer = 20000) {

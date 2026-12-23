@@ -266,8 +266,8 @@ DisplayPanel.prototype.classroom_dashboard_form_classe_panel = function () {
 
 DisplayPanel.prototype.classroom_dashboard_form_classe_panel_update = function () {
     let classroom = getClassroomInListByLink(ClassroomSettings.classroom)[0];
-    $('#classroom-form-name-update').val(classroom.classroom.name);
-    $('#classroom-form-school-update').val(classroom.classroom.school);
+    $('#classroom-form-name-update').val(decodeStoredText(classroom.classroom.name));
+    $('#classroom-form-school-update').val(decodeStoredText(classroom.classroom.school));
 }
 
 DisplayPanel.prototype.classroom_dashboard_activities_panel_teacher = function () {
@@ -385,7 +385,7 @@ DisplayPanel.prototype.classroom_table_panel_teacher = function (link) {
 
     const currentClassroom = getClassroomInListByLink(ClassroomSettings.classroom)?.[0]?.classroom;
     if (currentClassroom) {
-        breadcrumbManager.setSpecificClass(currentClassroom.name, link);
+        breadcrumbManager.setSpecificClass(decodeStoredText(currentClassroom.name), link);
     }
 
     resetClassroomForm();
@@ -767,7 +767,7 @@ function getIntelFromClasses() {
             $('#list-classes').append(`
             <label class="c-radio mb-3">
                 <input type="radio" name="classroom" id="${element.classroom.link}" value="${element.classroom.link}" ${e == 0 ? "checked" : ""} />
-                ${element.classroom.name}
+                ${escapeHtml(decodeStoredText(element.classroom.name))}
             </label>`)
         });
         $('.no-classes').remove()
