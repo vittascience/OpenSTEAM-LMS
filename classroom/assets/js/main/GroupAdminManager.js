@@ -107,8 +107,8 @@ class GroupAdminManager {
                 }
                 data_table +=
                     `<tr>
-                        <th scope="row">${element.name}</i></th>
-                        <td>${element.description}</td>
+                        <th scope="row">${escapeHtml(decodeStoredText(element.name))}</i></th>
+                        <td>${escapeHtml(decodeStoredText(element.description))}</td>
                         <td>
                             ${div_img}
                         </td>

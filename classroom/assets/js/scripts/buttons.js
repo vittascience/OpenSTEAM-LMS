@@ -1380,8 +1380,8 @@ function showupdateGroupModal(id) {
         mainManager.getmanagerManager()._actualGroup = res;
         pseudoModal.openModal('manager-update-group');
         optionsGroupApplications("update");
-        $('#upd_group_name').val(res[0].name);
-        $('#upd_group_desc').val(res[0].description);
+        $('#upd_group_name').val(decodeStoredText(res[0].name));
+        $('#upd_group_desc').val(decodeStoredText(res[0].description));
         $('#upd_group_id').val(res[0].id);
 
         const url = window.location.origin + "/classroom/group_invitation.php?gc=" + res[0].link,
@@ -1660,8 +1660,7 @@ function appendSelectGroups(obj, item_id) {
     $("#" + item_id).append(o);
 
     for (let index = 0; index < obj.length; index++) {
-        const o = new Option(obj[index].name, obj[index].id);
-        $(o).html(obj[index].name);
+        const o = new Option(decodeStoredText(obj[index].name), obj[index].id);
         $("#" + item_id).append(o);
     }
 }
@@ -1988,7 +1987,7 @@ function showupdateUserModal(id) {
         groups.forEach(g => {
             const opt = document.createElement('option');
             opt.value = String(g.id);
-            opt.textContent = g.name ?? g.label ?? String(g.id);
+            opt.textContent = decodeStoredText(g.name ?? g.label ?? String(g.id));
             selectEl.appendChild(opt);
         });
     }
@@ -2475,7 +2474,7 @@ function deleteGroup(id) {
     pseudoModal.openModal('manager-delete-group');
     mainManager.getmanagerManager()._comboGroups.forEach(element => {
         if (element.id == id) {
-            $('#md_group').text(element.name);
+            $('#md_group').text(decodeStoredText(element.name));
         }
     });
 }
@@ -3084,7 +3083,7 @@ function buildGroupSelector() {
         select.id = 'create_u_group_ga';
         const option = document.createElement('option');
         option.value = group.id;
-        option.textContent = group.name;
+        option.textContent = decodeStoredText(group.name);
         select.appendChild(option);
 
         const appendDiv = document.createElement('div');

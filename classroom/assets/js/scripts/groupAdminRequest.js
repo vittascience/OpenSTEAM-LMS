@@ -20,7 +20,7 @@ const GroupAdminRequest = (function () {
     }
 
     function description(group) {
-        return i18next.t('groupAdminRequest.description', { group: group.name, interpolation: { escapeValue: false } });
+        return i18next.t('groupAdminRequest.description', { group: decodeStoredText(group.name), interpolation: { escapeValue: false } });
     }
 
     async function accept() {

@@ -82,7 +82,7 @@ if ($token) {
 $grouName = "";
 $groupId = "";
 if ($group) {
-    $grouName = $group->getName();
+    $grouName = html_entity_decode($group->getName());
     $groupId = $group->getId();
 }
 

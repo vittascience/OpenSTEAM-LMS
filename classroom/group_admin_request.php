@@ -46,12 +46,12 @@ require_once(__DIR__ . "/header.html");
             <?php elseif (!$user || !$regular || !$group || !$link): ?>
                 <p>Demande introuvable : l'utilisateur ne fait plus partie de ce groupe, ou le lien est incorrect.</p>
             <?php elseif ($link->getRights() == 1): ?>
-                <p><?= htmlspecialchars($user->getFirstname() . ' ' . $user->getSurname()) ?> est déjà administrateur du groupe <b><?= htmlspecialchars($group->getName()) ?></b>.</p>
+                <p><?= htmlspecialchars($user->getFirstname() . ' ' . $user->getSurname()) ?> est déjà administrateur du groupe <b><?= htmlspecialchars(html_entity_decode($group->getName())) ?></b>.</p>
             <?php else: ?>
                 <p>
                     <?= htmlspecialchars($user->getFirstname() . ' ' . $user->getSurname()) ?>
                     (<?= htmlspecialchars($regular->getEmail()) ?>) demande à devenir administrateur du groupe
-                    <b><?= htmlspecialchars($group->getName()) ?></b>.
+                    <b><?= htmlspecialchars(html_entity_decode($group->getName())) ?></b>.
                 </p>
                 <div id="group-admin-answer" class="d-flex justify-content-center gap-3 mt-4">
                     <button class="btn c-btn-outline-primary" data-decision="decline">Refuser</button>

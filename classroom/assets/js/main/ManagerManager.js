@@ -1193,7 +1193,7 @@ class managerManager {
                     title.textContent = '';
                     if (title) {
                         if (mainManager?.getmanagerManager()?.groupFilter?.groupId == 'null' || mainManager?.getmanagerManager()?.groupFilter?.groupId == undefined) title.textContent = i18next.t('manager.group.usersWithoutGroups');
-                        else title.textContent = self._allGroups.find(g => g.id == (self.groupFilter?.groupId || -1))?.name;
+                        else title.textContent = decodeStoredText(self._allGroups.find(g => g.id == (self.groupFilter?.groupId || -1))?.name);
                     }
 
                     callback({
@@ -1480,9 +1480,9 @@ class managerManager {
                     `<tr tabindex="0" 
                         onclick="showGroupMembers(${element.id}, 1 ,${users_per_page}, ${users_sort})" 
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showGroupMembers(${element.id}, 1 ,${users_per_page}, ${users_sort});}"
-                        aria-label="Voir les membres du groupe ${element.name}">
-                        <th scope="row">${element.name}</th>
-                        <td>${element.description}</td>
+                        aria-label="Voir les membres du groupe ${escapeHtml(decodeStoredText(element.name))}">
+                        <th scope="row">${escapeHtml(decodeStoredText(element.name))}</th>
+                        <td>${escapeHtml(decodeStoredText(element.description))}</td>
                         <td>
                             ${div_img}
                         </td>
@@ -1493,7 +1493,7 @@ class managerManager {
                             <a class="c-link-secondary" href="javascript:void(0)" tabindex="0"
                                onclick="event.stopPropagation();showupdateGroupModal(${element.id})"
                                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();showupdateGroupModal(${element.id});}"
-                               aria-label="Modifier le groupe ${element.name}">
+                               aria-label="Modifier le groupe ${escapeHtml(decodeStoredText(element.name))}">
                                 <i class="fas fa-pencil-alt fa-2x" aria-hidden="true"></i>
                             </a>
                         </td>
@@ -1501,7 +1501,7 @@ class managerManager {
                             <a class="c-link-red" href="javascript:void(0)" tabindex="0"
                                onclick="event.stopPropagation();deleteGroup(${element.id})"
                                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();deleteGroup(${element.id});}"
-                               aria-label="Supprimer le groupe ${element.name}">
+                               aria-label="Supprimer le groupe ${escapeHtml(decodeStoredText(element.name))}">
                                 <i class="fas fa-trash-alt fa-2x" aria-hidden="true"></i>
                             </a>
                         </td>
@@ -1556,16 +1556,16 @@ class managerManager {
                     }
                     data_table +=
                         `<tr>
-                            <th scope="row" onclick="showGroupMembers(${element.id}, 1 ,${users_per_page}, ${users_sort})">${element.name}</i></th>
-                            <td>${element.description}</td>
+                            <th scope="row" onclick="showGroupMembers(${element.id}, 1 ,${users_per_page}, ${users_sort})">${escapeHtml(decodeStoredText(element.name))}</i></th>
+                            <td>${escapeHtml(decodeStoredText(element.description))}</td>
                             <td>
                                 ${div_img}
                             </td>
                             <td>
-                                <a class="c-link-secondary" href="javascript:void(0)" onclick="showupdateGroupModal(${element.id})" aria-label="Modifier le groupe ${element.name}"><i class="fas fa-pencil-alt fa-2x" aria-hidden="true"></i></a>
+                                <a class="c-link-secondary" href="javascript:void(0)" onclick="showupdateGroupModal(${element.id})" aria-label="Modifier le groupe ${escapeHtml(decodeStoredText(element.name))}"><i class="fas fa-pencil-alt fa-2x" aria-hidden="true"></i></a>
                             </td>
                             <td>
-                                <a class="c-link-red" href="javascript:void(0)" onclick="deleteGroup(${element.id})" aria-label="Supprimer le groupe ${element.name}"><i class="fas fa-trash-alt fa-2x" aria-hidden="true"></i></a>
+                                <a class="c-link-red" href="javascript:void(0)" onclick="deleteGroup(${element.id})" aria-label="Supprimer le groupe ${escapeHtml(decodeStoredText(element.name))}"><i class="fas fa-trash-alt fa-2x" aria-hidden="true"></i></a>
                             </td>
                         </tr>`;
                 }
