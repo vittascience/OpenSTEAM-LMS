@@ -834,7 +834,7 @@ function loadActivityForTeacher() {
                           style="width:100%" 
                           rows="8"
                           aria-label="${i18next.t('classroom.activities.comments')}"
-                          aria-required="true">${Activity.commentary}</textarea>
+                          aria-required="true">${escapeStoredText(Activity.commentary)}</textarea>
             </div>`;
 
         // Submit button
@@ -1167,7 +1167,7 @@ function loadCourseAndActivityForStudents(isDoable, currentCourse = null, progre
         correction += `<div class="results-string" style="background-color:${activityResultColor}">${activityResultString}</div>`
 
         if (Activity.commentary != null && Activity.commentary != "") {
-            correction += `<div id="commentary-panel${courseIndicator}"> `+ Activity.commentary + '</div>'
+            correction += `<div id="commentary-panel${courseIndicator}"> `+ escapeStoredText(Activity.commentary) + '</div>'
         } else {
             correction += `<div id="commentary-panel${courseIndicator}">` + i18next.t("classroom.activities.bilan.noComment") + '</div>'
         }

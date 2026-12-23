@@ -503,7 +503,7 @@ DisplayPanel.prototype.classroom_dashboard_new_activity_panel3 = function (ref) 
         let attribution = getAttributionByRef(ref);
         let retroAttributionIsActive = ClassroomSettings.isRetroAttributed === true ? true : false;
         $('#retro-attribution-activity-form').prop('checked', retroAttributionIsActive)
-        $('#introduction-activity-form').val(attribution.introduction)
+        $('#introduction-activity-form').val(decodeStoredText(attribution.introduction))
         $('#date-begin-activity-form').val(formatDateInput(new Date(attribution.dateBegin.date)))
         $('#date-end-activity-form').val(formatDateInput(new Date(attribution.dateEnd.date)))
         setEvaluationSwitch(attribution.evaluation == true);
