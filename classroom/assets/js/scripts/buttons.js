@@ -2121,7 +2121,7 @@ function showupdateUserModal(id) {
             if (s) s.value = res[0].surname ?? '';
 
             const p = document.getElementById('update_u_pseudo');
-            if (p) p.value = res[0].pseudo ?? '';
+            if (p) p.value = decodeStoredText(res[0].pseudo ?? '');
 
             const uid = document.getElementById('update_u_id');
             if (uid) uid.value = res[0].id ?? '';
@@ -2829,7 +2829,7 @@ function showUpdateUserModalGroupAdmin(user_id) {
         const surnameEl = document.getElementById('update_u_surname_ga');
         if (surnameEl) surnameEl.value = res[0].surname;
         const pseudoEl = document.getElementById('update_u_pseudo_ga');
-        if (pseudoEl) pseudoEl.value = res[0].pseudo;
+        if (pseudoEl) pseudoEl.value = decodeStoredText(res[0].pseudo);
         const idEl = document.getElementById('update_u_id_ga');
         if (idEl) idEl.value = res[0].id;
         const bioEl = document.getElementById('update_u_bio_ga');

@@ -53,7 +53,7 @@ DisplayPanel.prototype.classroom_dashboard_profil_panel = function () {
     const displayPseudo = (userPseudo === demoStudentName && typeof getDemoStudentDisplayName === 'function')
         ? getDemoStudentDisplayName()
         : userPseudo;
-    $('#user-name').html(displayPseudo)
+    $('#user-name').text(decodeStoredText(displayPseudo))
     Main.getClassroomManager().getStudentActivity().then(function (data) {
         const todoCount = countActivityDoable();
         const doneCount = countActivityDone();

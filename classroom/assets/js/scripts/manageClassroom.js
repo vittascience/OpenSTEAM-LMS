@@ -150,10 +150,7 @@ function cancelDeleteStudent() {
 $('body').on('click', '.modal-student-password', function () {
     ClassroomSettings.student = parseInt($(this).attr('data-student-id'))
     Main.getClassroomManager().generatePassword(ClassroomSettings.student).then((response) => {
-        displayNotification('#notif-div', "classroom.notif.newPwd", "success", `'{
-            "pseudo": "${response.pseudo}",
-            "pwd": "${response.mdp}"
-        }'`)
+        displayNotification('#notif-div', "classroom.notif.newPwd", "success", notifOptions({ pseudo: decodeStoredText(response.pseudo), pwd: response.mdp }))
         $(this).parent().find('#masked').html(response.mdp)
     })
 
@@ -166,7 +163,7 @@ $('body').on('click', '.modal-student-password', function () {
 function changePseudoModal(id) {
     ClassroomSettings.student = id
     const pseudo = Main.getClassroomManager().getLocalCurrentClassroomStudentById(id).user.pseudo;
-    document.querySelector('.change-pseudo-modal').value = pseudo;
+    document.querySelector('.change-pseudo-modal').value = decodeStoredText(pseudo);
     pseudoModal.openModal('update-pseudo-modal');
 }
 
@@ -174,7 +171,7 @@ $('body').on('click', '#update-pseudo-close', function () {
     Main.getClassroomManager().changePseudo(ClassroomSettings.student, $('.change-pseudo-modal').val()).then(function (formerPseudo) {
         pseudoModal.closeModal('update-pseudo-modal');
         reloadClassroomStudents(ClassroomSettings.classroom);
-        displayNotification('#notif-div', "classroom.notif.pseudoUpdated", "success", `'{"newPseudo": "${$('.change-pseudo-modal').val()}"}'`);
+        displayNotification('#notif-div', "classroom.notif.pseudoUpdated", "success", notifOptions({ newPseudo: $('.change-pseudo-modal').val() }));
         $('.change-pseudo-modal').val('');
     })
 
@@ -743,7 +740,7 @@ function classroomToCsv(link) {
     let classroom = getClassroomInListByLink(link)[0]
     for (let i = 0; i < classroom.students.length; i++) {
         if(classroom.students[i].user.pseudo != demoStudentName){
-            html += classroom.students[i].user.pseudo + ";" + classroom.students[i].pwd + "\n";
+            html += decodeStoredText(classroom.students[i].user.pseudo) + ";" + classroom.students[i].pwd + "\n";
         }
     }
     let date = new Date();
@@ -774,7 +771,7 @@ function dashboardToCsv(link) {
     for (let i = 0; i < classroom.students.length; i++) {
         if(classroom.students[i].user.pseudo != demoStudentName){
             let arrayActivities = reorderActivities(classroom.students[i].activities, index)
-            html += classroom.students[i].user.pseudo + ";"
+            html += decodeStoredText(classroom.students[i].user.pseudo) + ";"
             for (let j = 0; j < arrayActivities.length; j++) {
                 html += statusActivity(arrayActivities[j], 'csv') + ';'
             }
@@ -1019,6 +1016,7 @@ function resetDisplayClassroom() {
 }
 
 function getFirstLetterOfPseudo(pseudo) {
+    pseudo = decodeStoredText(pseudo);
     let firstLetter = pseudo.match(/[a-zA-Z]/);
     try {
         if (firstLetter) {
@@ -1066,7 +1064,7 @@ function displayStudentsInClassroom(students, link=false) {
     students.forEach((element, elementIdx) => {
         // reorder the current student activities to fit to the classroom index of activities
         let arrayActivities = reorderActivities([...element.activities, ...element.courses], arrayIndexesActivities);
-        let pseudo = element.user.pseudo;
+        let pseudo = decodeStoredText(element.user.pseudo);
         let html = '';
 
         // For the demo student account, display the teacher-customized alias
@@ -1079,16 +1077,16 @@ function displayStudentsInClassroom(students, link=false) {
 
         // shorten the current student nickname to fit in the table
         if (pseudo.length > 10) {
-            pseudo = pseudo.slice(0, 9) + "&#8230;";
+            pseudo = pseudo.slice(0, 9) + "\u2026";
         }
 
         // Add demoStudent's head table cell if it's the current student
         if (isDemoStudent) {
             html = `<tr>
-                <th class="username" data-student-id="${element.user.id}" role="rowheader" aria-label="Élève ${element.user.pseudo}">
+                <th class="username" data-student-id="${element.user.id}" role="rowheader" aria-label="Élève ${escapeStoredText(element.user.pseudo)}">
                     <div class="user-cell-container">
-                        <img class="propic" src="${_PATH}assets/media/alphabet/${getFirstLetterOfPseudo(element.user.pseudo)}.png" alt="Photo de profil de ${element.user.pseudo}">
-                        <div class="user-cell-username" id="username-${element.user.id}" title="${element.user.pseudo}">${pseudo}</div>
+                        <img class="propic" src="${_PATH}assets/media/alphabet/${getFirstLetterOfPseudo(element.user.pseudo)}.png" alt="Photo de profil de ${escapeStoredText(element.user.pseudo)}">
+                        <div class="user-cell-username" id="username-${element.user.id}" title="${escapeStoredText(element.user.pseudo)}">${escapeHtml(pseudo)}</div>
                           <div class="dropdown">
                             <i class="classroom-clickable line_height34 fas fa-exchange-alt" 
                                type="button" 
@@ -1098,7 +1096,7 @@ function displayStudentsInClassroom(students, link=false) {
                                aria-expanded="false"
                                tabindex="0"
                                role="button"
-                               aria-label="Actions sur l'élève ${element.user.pseudo}"
+                               aria-label="Actions sur l'élève ${escapeStoredText(element.user.pseudo)}"
                                onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); $(this).dropdown('toggle'); }">
                             </i>
                             <div class="dropdown-menu" 
@@ -1119,10 +1117,10 @@ function displayStudentsInClassroom(students, link=false) {
         // Add the current student head table cell
         } else {
             html = `<tr>
-                <th class="username" data-student-id="${element.user.id}" role="rowheader" aria-label="Élève ${element.user.pseudo}">
+                <th class="username" data-student-id="${element.user.id}" role="rowheader" aria-label="Élève ${escapeStoredText(element.user.pseudo)}">
                     <div class="user-cell-container">
-                        <img class="propic" src="${_PATH}assets/media/alphabet/${getFirstLetterOfPseudo(element.user.pseudo)}.png" alt="Photo de profil de ${element.user.pseudo}">
-                        <div class="user-cell-username" id="username-${element.user.id}" title="${element.user.pseudo}">${pseudo}</div>`
+                        <img class="propic" src="${_PATH}assets/media/alphabet/${getFirstLetterOfPseudo(element.user.pseudo)}.png" alt="Photo de profil de ${escapeStoredText(element.user.pseudo)}">
+                        <div class="user-cell-username" id="username-${element.user.id}" title="${escapeStoredText(element.user.pseudo)}">${escapeHtml(pseudo)}</div>`
             if (!UserManager.getUser().isFromGar) {
                 html += `<div class="dropdown">
                     <i class="classroom-clickable line_height34 fas fa-cog" 
@@ -1133,7 +1131,7 @@ function displayStudentsInClassroom(students, link=false) {
                        aria-expanded="false"
                        tabindex="0"
                        role="button"
-                       aria-label="Actions sur l'élève ${element.user.pseudo}"
+                       aria-label="Actions sur l'élève ${escapeStoredText(element.user.pseudo)}"
                        onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); $(this).dropdown('toggle'); }">
                     </i>
                     <div class="dropdown-menu" 
@@ -1148,14 +1146,14 @@ function displayStudentsInClassroom(students, link=false) {
                             <i class="classroom-clickable switch-pwd ms-4" 
                                role="button"
                                tabindex="0"
-                               aria-label="Afficher ou masquer le mot de passe de ${element.user.pseudo}"
+                               aria-label="Afficher ou masquer le mot de passe de ${escapeStoredText(element.user.pseudo)}"
                                onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }">${DASHBOARD_EYE_SLASH_SVG}</i>
                             <i class="classroom-clickable copy-pwd ms-3"
                                role="button"
                                tabindex="0"
                                title="Copier le code"
                                data-i18n="[title]classroom.profil.copyPinStudent"
-                               aria-label="Copier le mot de passe de ${element.user.pseudo}"
+                               aria-label="Copier le mot de passe de ${escapeStoredText(element.user.pseudo)}"
                                onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }">${DASHBOARD_COPY_SVG}</i>
                         </div>
                         <hr class="dropdown-divider mx-3" aria-hidden="true">
@@ -1164,12 +1162,12 @@ function displayStudentsInClassroom(students, link=false) {
                             tabindex="0"
                             data-student-id="${element.user.id}" 
                             onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }"
-                            aria-label="Régénérer le mot de passe de ${element.user.pseudo}"
+                            aria-label="Régénérer le mot de passe de ${escapeStoredText(element.user.pseudo)}"
                             data-i18n="classroom.classes.panel.resetPassword">Régenérer le mot de passe</button>
                         <button class="classroom-clickable col-12 dropdown-item" 
                             role="menuitem"
                             tabindex="0"
-                            aria-label="Modifier le pseudo de ${element.user.pseudo}"
+                            aria-label="Modifier le pseudo de ${escapeStoredText(element.user.pseudo)}"
                             onclick="changePseudoModal(${element.user.id})"
                             onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }"
                             data-i18n="classroom.classes.panel.editNickname">Modifier le pseudo</button>
@@ -1178,7 +1176,7 @@ function displayStudentsInClassroom(students, link=false) {
                             tabindex="0"
                             data-i18n="classroom.classes.panel.delete" 
                             data-student-id="${element.user.id}"
-                            aria-label="Supprimer l'élève ${element.user.pseudo}"
+                            aria-label="Supprimer l'élève ${escapeStoredText(element.user.pseudo)}"
                             onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }">Supprimer</button>
                     </div>
                 </div>
@@ -1593,7 +1591,7 @@ function setStudentsSelect() {
     let classrooms = Main.getClassroomManager()._myClasses
     classrooms.forEach(function (classroom) {
         classroom.students.forEach(function (student) {
-            ClassroomSettings.studentList += `<input type="checkbox" class=" col-12 checkStudent-sandbox-${student.user.id}" value="${student.user.id}" id="student-${student.user.id}" aria-label="Sélectionner l'élève ${student.user.pseudo} de la classe ${classroom.classroom.name}">${student.user.pseudo} from ${classroom.classroom.name}</option>`
+            ClassroomSettings.studentList += `<input type="checkbox" class=" col-12 checkStudent-sandbox-${student.user.id}" value="${student.user.id}" id="student-${student.user.id}" aria-label="Sélectionner l'élève ${escapeStoredText(student.user.pseudo)} de la classe ${escapeStoredText(classroom.classroom.name)}">${escapeStoredText(student.user.pseudo)} from ${escapeStoredText(classroom.classroom.name)}</option>`
         })
     })
 }
@@ -1611,13 +1609,13 @@ function actualizeStudentActivities(activity, correction) {
 }
 
 function addStudentRow(pseudo, studentId = false, isNotDeletable) {
-    return `<li data-pseudo="${pseudo}" data-id="${studentId}" class="row align-items-center my-1 " role="listitem" aria-label="Élève ${pseudo}">
+    return `<li data-pseudo="${escapeHtml(pseudo)}" data-id="${studentId}" class="row align-items-center my-1 " role="listitem" aria-label="Élève ${escapeHtml(pseudo)}">
         <div class="col-2">
-            <img class="w-100 propic pic-width" src="${_PATH}assets/media/alphabet/` + getFirstLetterOfPseudo(pseudo) + `.png" alt="Photo de profil de ${pseudo}">
+            <img class="w-100 propic pic-width" src="${_PATH}assets/media/alphabet/` + getFirstLetterOfPseudo(pseudo) + `.png" alt="Photo de profil de ${escapeHtml(pseudo)}">
         </div>
-        <div class="col" role="text" aria-label="Nom de l'élève">` + pseudo + `</div>
+        <div class="col" role="text" aria-label="Nom de l'élève">` + escapeHtml(pseudo) + `</div>
         ${isNotDeletable ? '' : `<div class="col-2">
-            <button type="button" class="btn btn-danger remove-student h-50" data-bs-toggle="tooltip" data-bs-placement="top" role="button" tabindex="0" aria-label="Supprimer l'élève ${pseudo}" onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }">
+            <button type="button" class="btn btn-danger remove-student h-50" data-bs-toggle="tooltip" data-bs-placement="top" role="button" tabindex="0" aria-label="Supprimer l'élève ${escapeHtml(pseudo)}" onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); event.stopPropagation(); this.click(); }">
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
         </div>`}

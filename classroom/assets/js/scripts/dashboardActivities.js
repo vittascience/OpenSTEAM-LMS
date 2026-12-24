@@ -488,7 +488,7 @@ function classeList(classe, ref = null) {
                 aria-describedby="student-status-${student.user.id}"
                 onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); document.getElementById('student-${student.user.id}').click(); }">
                 <img class="ms-1" src="${_PATH}assets/media/alphabet/${getFirstLetterOfPseudo(student.user.pseudo)}.png" alt="Photo de profil"></img>
-                <span>${student.user.pseudo}</span>
+                <span>${escapeStoredText(student.user.pseudo)}</span>
             </label>
             <span id="student-status-${student.user.id}" class="sr-only">${checked ? i18next.t('words.selected') : i18next.t('words.notSelected')}</span>
         </div>`
@@ -767,7 +767,7 @@ function loadActivityForTeacher() {
         activityDetails.innerHTML = `
             <div role="status">
                 ${i18next.t("classroom.activities.activityOfUser")} 
-                <span class="student-name">${Activity.user.pseudo}</span> 
+                <span class="student-name">${escapeStoredText(Activity.user.pseudo)}</span> 
                 ${i18next.t("classroom.activities.userSentOn")} 
                 <time datetime="${Activity.dateSend}">${formatHour(Activity.dateSend)}</time>
             </div>
